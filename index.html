@@ -428,7 +428,10 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
 .tp{display:flex;align-items:center;gap:6px;margin-left:auto;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px 11px;font-weight:800;font-size:14px;color:#f59e0b;cursor:pointer}
 .tp i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b);border:1px solid #b45309;display:inline-block}
 .avp{width:170px;height:238px;margin:0 auto 12px;border-radius:26px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
-.avp svg{width:100%;height:100%;display:block}
+.avp svg{width:100%;height:100%;display:block;transform-origin:50% 100%;animation:avBreath 3.2s ease-in-out infinite}
+.avp{touch-action:pan-y;transition:transform .15s ease-out;will-change:transform}
+@keyframes avBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.014)}}
+@media (prefers-reduced-motion:reduce){.avp svg{animation:none}}
 .avt{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
 .avt button{flex:none;padding:8px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:13.5px;font-weight:600}
 .avt button.on{background:var(--acc);color:#fff;border-color:transparent}
@@ -655,7 +658,7 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
     </section>
   </div>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="skg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="skg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><radialGradient id="avL" cx=".35" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="avD" cx=".4" cy=".35" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs></svg>
   <div class="skov" id="skSheet"><div class="skcard" id="skCard"></div></div>
   <div class="skov" id="gcSheet"><div class="skcard" id="gcCard"></div></div>
   <div id="skCele"><div class="skc-in"><div class="skc-av" id="skCeleAv"></div><div class="skc-fl" id="skCeleFl"></div><div class="skc-n" id="skCeleN">0</div><div class="skc-t" id="skCeleT"></div><div class="skc-s" id="skCeleS"></div><div class="skc-e" id="skCeleE"></div></div></div>
@@ -1456,19 +1459,23 @@ function boot(cfg){
     const star = (x, y, k, f) => '<path transform="translate(' + x + " " + y + ") scale(" + k + ')" fill="' + f + '" d="M0-3l.9 2 2.1.3-1.6 1.5.4 2.2L0 1.9l-1.9 1.1.4-2.2L-1.1-.7l2.2-.3z"/>';
     const heart = (x, y, k, f) => '<path transform="translate(' + x + " " + y + ") scale(" + k + ')" fill="' + f + '" d="M0 3C-6-1-6-6-2.5-6 -1-6 0-5 0-3.5 0-5 1-6 2.5-6 6-6 6-1 0 3z"/>';
     const line = (d, w, col) => '<path d="' + d + '" stroke="' + (col || "#222") + '" stroke-width="' + (w || 2.2) + '" fill="none" stroke-linecap="round"/>';
+    const OV = q => q.replace(/fill="[^"]*"/g, 'fill="url(#avD)"') + q.replace(/fill="[^"]*"/g, 'fill="url(#avL)"');
+    const D3 = q => q + q.replace(/fill="[^"]*"/g, 'fill="url(#avD)"') + q.replace(/fill="[^"]*"/g, 'fill="url(#avL)"');
     let x = '<rect width="100" height="140" fill="' + AV_BG[c.bg] + '"/>';
     if (c.au) x += '<circle cx="50" cy="62" r="50" fill="url(#skg)" opacity=".4"/><path d="M50 2c4 10 14 14 12 26 8-4 14-12 12-20 12 10 16 30 4 44H22C10 38 16 18 28 8c-2 8 2 14 8 18 0-10 8-16 14-24z" fill="url(#skg)" opacity=".5"/>';
     if (c.ac === 7) x += '<ellipse cx="22" cy="78" rx="14" ry="22" fill="#fff" transform="rotate(-20 22 78)"/><ellipse cx="78" cy="78" rx="14" ry="22" fill="#fff" transform="rotate(20 78 78)"/>';
+    x += '<ellipse cx="50" cy="133" rx="27" ry="4.5" fill="rgba(0,0,0,.3)"/>';
     // celana dan sepatu
     const legS = '<rect x="35" y="98" width="13" height="32" rx="5" fill="' + S + '"/><rect x="52" y="98" width="13" height="32" rx="5" fill="' + S + '"/>';
     if (c.bt === 1) x += legS + '<rect x="35" y="98" width="13" height="17" rx="4" fill="' + B + '"/><rect x="52" y="98" width="13" height="17" rx="4" fill="' + B + '"/>';
     else if (c.bt === 2) x += legS + '<path d="M31 98h38l7 22H24z" fill="' + B + '"/>';
     else x += '<rect x="35" y="98" width="13" height="32" rx="5" fill="' + B + '"/><rect x="52" y="98" width="13" height="32" rx="5" fill="' + B + '"/>';
-    x += '<ellipse cx="41" cy="131" rx="8" ry="4" fill="#222"/><ellipse cx="59" cy="131" rx="8" ry="4" fill="#222"/>';
+    x += OV('<rect x="35" y="98" width="13" height="32" rx="5" fill="#000"/><rect x="52" y="98" width="13" height="32" rx="5" fill="#000"/>') + D3('<ellipse cx="41" cy="131" rx="8" ry="4" fill="#222"/><ellipse cx="59" cy="131" rx="8" ry="4" fill="#222"/>');
     // lengan dan baju
     const longSl = c.tp === 4;
     x += '<rect x="23" y="70" width="10" height="28" rx="5" fill="' + (longSl ? T : S) + '"/><rect x="67" y="70" width="10" height="28" rx="5" fill="' + (longSl ? T : S) + '"/>';
-    x += '<path d="M32 68q18-6 36 0l3 32H29z" fill="' + (c.tp === 5 ? "#1e1b4b" : T) + '"/>';
+    x += OV('<rect x="23" y="70" width="10" height="28" rx="5" fill="#000"/><rect x="67" y="70" width="10" height="28" rx="5" fill="#000"/>');
+    x += '<path d="M32 68q18-6 36 0l3 32H29z" fill="' + (c.tp === 5 ? "#1e1b4b" : T) + '"/>' + OV('<path d="M32 68q18-6 36 0l3 32H29z" fill="#000"/>');
     if (!longSl) x += '<circle cx="28" cy="74" r="6.5" fill="' + (c.tp === 5 ? "#1e1b4b" : T) + '"/><circle cx="72" cy="74" r="6.5" fill="' + (c.tp === 5 ? "#1e1b4b" : T) + '"/>';
     if (c.tp === 1) x += line("M36 67q14 12 28 0", 4, "rgba(0,0,0,.25)") + '<rect x="40" y="86" width="20" height="9" rx="4" fill="rgba(0,0,0,.18)"/>';
     if (c.tp === 2) x += '<path d="M42 67l8 10 8-10z" fill="#fff"/><circle cx="50" cy="84" r="1.4" fill="#fff"/><circle cx="50" cy="92" r="1.4" fill="#fff"/>';
@@ -1478,8 +1485,8 @@ function boot(cfg){
     if (c.bt === 3) x += line("M38 69v15M62 69v15", 4, B) + '<rect x="36" y="84" width="28" height="16" rx="3" fill="' + B + '"/>';
     // leher, rambut belakang, telinga, kepala
     x += '<rect x="44" y="60" width="12" height="10" fill="' + S + '"/>';
-    if (c.hs === 2) x += '<rect x="25" y="22" width="50" height="52" rx="20" fill="' + H + '"/>';
-    x += '<circle cx="27" cy="44" r="4.5" fill="' + S + '"/><circle cx="73" cy="44" r="4.5" fill="' + S + '"/><circle cx="50" cy="42" r="23" fill="' + S + '"/>';
+    if (c.hs === 2) x += D3('<rect x="25" y="22" width="50" height="52" rx="20" fill="' + H + '"/>');
+    x += '<ellipse cx="50" cy="64" rx="9" ry="3.5" fill="rgba(0,0,0,.22)"/><circle cx="27" cy="44" r="4.5" fill="' + S + '"/><circle cx="73" cy="44" r="4.5" fill="' + S + '"/><circle cx="50" cy="42" r="23" fill="' + S + '"/>' + OV('<circle cx="50" cy="42" r="23" fill="#000"/>');
     // wajah
     const E = pose === "sleep" ? 3 : pose === "happy" ? 1 : pose === "love" ? -1 : pose === "shock" ? 5 : c.ey;
     const eye = ex => E === 1 ? line("M" + (ex - 4) + " 46q4-6 8 0")
@@ -1488,8 +1495,9 @@ function boot(cfg){
       : E === 4 ? star(ex, 44, 2, "#f59e0b")
       : E === 5 ? '<circle cx="' + ex + '" cy="44" r="4.2" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="' + ex + '" cy="44" r="1.6" fill="#222"/>'
       : E === -1 ? heart(ex, 44, 1.1, "#ef4444")
-      : '<circle cx="' + ex + '" cy="44" r="2.7" fill="#222"/>';
-    x += eye(42) + eye(58);
+      : '<ellipse cx="' + ex + '" cy="44" rx="3.3" ry="3.9" fill="#fff"/><circle cx="' + ex + '" cy="44.4" r="2.6" fill="#3b2a20"/><circle cx="' + ex + '" cy="44.4" r="1.3" fill="#000"/><circle cx="' + (ex + 1) + '" cy="43" r=".9" fill="#fff"/>';
+    x += eye(42) + eye(58) + line("M50 47q2 2.5-.5 3.2", 1.4, "rgba(0,0,0,.28)");
+    if (pose !== "angry") x += line("M38 38.5q4-2.5 8 0M54 38.5q4-2.5 8 0", 1.8, H);
     if (pose === "angry") x += line("M37 38l9 3M63 38l-9 3", 2.4);
     if (pose === "sad") x += '<path d="M38 50q-2 4 0 5q2-1 0-5z" fill="#60a5fa"/>';
     if (pose === "sleep") x += line("M70 24h8l-8 9h8", 2, "#fff");
@@ -1506,11 +1514,11 @@ function boot(cfg){
     if (c.ex === 2) x += '<circle cx="35" cy="50" r=".9" fill="#a0522d"/><circle cx="38" cy="52" r=".9" fill="#a0522d"/><circle cx="33" cy="53" r=".9" fill="#a0522d"/><circle cx="65" cy="50" r=".9" fill="#a0522d"/><circle cx="62" cy="52" r=".9" fill="#a0522d"/><circle cx="67" cy="53" r=".9" fill="#a0522d"/>';
     if (c.ex === 3) x += star(35, 51, 1.7, "#f472b6") + star(65, 51, 1.7, "#f472b6");
     // rambut depan
-    const cap = '<path d="M26 42C24 24 36 17 50 17s26 7 24 25c-6-9-14-13-24-13s-18 4-24 13z" fill="' + H + '"/>';
+    const cap = D3('<path d="M26 42C24 24 36 17 50 17s26 7 24 25c-6-9-14-13-24-13s-18 4-24 13z" fill="' + H + '"/>');
     if (c.hs === 1 || c.hs === 2) x += cap;
-    if (c.hs === 3) x += '<path d="M26 42V22l8 7 4-11 8 8 3-12 5 12 8-8 4 11 8-7v20c-6-9-14-13-24-13s-18 4-24 13z" fill="' + H + '"/>';
-    if (c.hs === 4) x += '<circle cx="50" cy="13" r="9" fill="' + H + '"/>' + cap;
-    if (c.hs === 5){ [[28, 34], [36, 24], [50, 19], [64, 24], [72, 34], [27, 46], [73, 46]].forEach(q => { x += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="9" fill="' + H + '"/>'; }); x += cap; }
+    if (c.hs === 3) x += D3('<path d="M26 42V22l8 7 4-11 8 8 3-12 5 12 8-8 4 11 8-7v20c-6-9-14-13-24-13s-18 4-24 13z" fill="' + H + '"/>');
+    if (c.hs === 4) x += D3('<circle cx="50" cy="13" r="9" fill="' + H + '"/>') + cap;
+    if (c.hs === 5){ [[28, 34], [36, 24], [50, 19], [64, 24], [72, 34], [27, 46], [73, 46]].forEach(q => { x += D3('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="9" fill="' + H + '"/>'); }); x += cap; }
     if (c.hs === 6) x += '<path d="M26 42C24 28 33 22 31 8c8 6 8 12 12 10 2-6 0-10 5-16 3 9 11 11 12 20 3-3 4-6 3-10 8 8 8 20 8 30-6-9-14-13-24-13s-18 4-24 13z" fill="url(#skg)"/>';
     // kacamata
     if (c.gl === 1) x += '<circle cx="42" cy="44" r="6.5" fill="none" stroke="#222" stroke-width="1.8"/><circle cx="58" cy="44" r="6.5" fill="none" stroke="#222" stroke-width="1.8"/>' + line("M48.5 44h3", 1.8);
@@ -1635,6 +1643,8 @@ function boot(cfg){
   $("#btnAv").onclick = avOpen;
   $("#avBack").onclick = () => history.back();
   $("#avPrev").onclick = () => { avPose = (avPose + 1) % AV_POSES.length; avRender(); };
+  { const pv = $("#avPrev"), tilt = e => { const r = pv.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; pv.style.transform = "perspective(520px) rotateY(" + (dx * 26).toFixed(1) + "deg) rotateX(" + (-dy * 18).toFixed(1) + "deg)"; }, flat = () => { pv.style.transform = ""; };
+    pv.addEventListener("pointermove", tilt); pv.addEventListener("pointerdown", tilt); pv.addEventListener("pointerleave", flat); pv.addEventListener("pointerup", flat); pv.addEventListener("pointercancel", flat); }
   $("#avUse").onclick = () => { avUse = !avUse; avRender(); };
   $("#avRnd").onclick = () => {
     const r = n => Math.floor(Math.random() * n), c = Object.assign({}, avD);
