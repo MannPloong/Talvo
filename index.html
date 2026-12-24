@@ -658,7 +658,7 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
     </section>
   </div>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="skg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><radialGradient id="avL" cx=".35" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="avD" cx=".4" cy=".35" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="skg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><radialGradient id="avL" cx=".3" cy=".25" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="avD" cx=".35" cy=".3" r=".9"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient><filter id="avB" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.7"/></filter></defs></svg>
   <div class="skov" id="skSheet"><div class="skcard" id="skCard"></div></div>
   <div class="skov" id="gcSheet"><div class="skcard" id="gcCard"></div></div>
   <div id="skCele"><div class="skc-in"><div class="skc-av" id="skCeleAv"></div><div class="skc-fl" id="skCeleFl"></div><div class="skc-n" id="skCeleN">0</div><div class="skc-t" id="skCeleT"></div><div class="skc-s" id="skCeleS"></div><div class="skc-e" id="skCeleE"></div></div></div>
@@ -1455,94 +1455,101 @@ function boot(cfg){
 
   function avSvg(c, o){
     o = o || {};
-    const pose = o.pose, S = AV_SK[c.sk] || AV_SK[0], H = AV_HC[c.hc] || AV_HC[0], T = AV_CL[c.tc] || AV_CL[0], B = AV_CL[c.bc] || AV_CL[9];
+    const pose = o.pose, hq = !!(o.full || o.hq);
+    const S = AV_SK[c.sk] || AV_SK[0], H = AV_HC[c.hc] || AV_HC[0], T = AV_CL[c.tc] || AV_CL[0], B = AV_CL[c.bc] || AV_CL[9];
+    const INK = "#2b2230";
+    const OV = q => q.replace(/fill="[^"]*"/g, 'fill="url(#avD)"') + q.replace(/fill="[^"]*"/g, 'fill="url(#avL)"');
+    const bl = (x, y, rx, ry, col, op) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + col + '" opacity="' + op + '"' + (hq ? ' filter="url(#avB)"' : "") + "/>";
+    const P = (q, h) => q + OV(q) + (hq && h ? bl(h[0], h[1], h[2], h[3], "#fff", ".55") : "");
     const star = (x, y, k, f) => '<path transform="translate(' + x + " " + y + ") scale(" + k + ')" fill="' + f + '" d="M0-3l.9 2 2.1.3-1.6 1.5.4 2.2L0 1.9l-1.9 1.1.4-2.2L-1.1-.7l2.2-.3z"/>';
     const heart = (x, y, k, f) => '<path transform="translate(' + x + " " + y + ") scale(" + k + ')" fill="' + f + '" d="M0 3C-6-1-6-6-2.5-6 -1-6 0-5 0-3.5 0-5 1-6 2.5-6 6-6 6-1 0 3z"/>';
-    const line = (d, w, col) => '<path d="' + d + '" stroke="' + (col || "#222") + '" stroke-width="' + (w || 2.2) + '" fill="none" stroke-linecap="round"/>';
-    const OV = q => q.replace(/fill="[^"]*"/g, 'fill="url(#avD)"') + q.replace(/fill="[^"]*"/g, 'fill="url(#avL)"');
-    const D3 = q => q + q.replace(/fill="[^"]*"/g, 'fill="url(#avD)"') + q.replace(/fill="[^"]*"/g, 'fill="url(#avL)"');
+    const line = (d, w, col) => '<path d="' + d + '" stroke="' + (col || INK) + '" stroke-width="' + (w || 2.2) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
     let x = '<rect width="100" height="140" fill="' + AV_BG[c.bg] + '"/>';
     if (c.au) x += '<circle cx="50" cy="62" r="50" fill="url(#skg)" opacity=".4"/><path d="M50 2c4 10 14 14 12 26 8-4 14-12 12-20 12 10 16 30 4 44H22C10 38 16 18 28 8c-2 8 2 14 8 18 0-10 8-16 14-24z" fill="url(#skg)" opacity=".5"/>';
-    if (c.ac === 7) x += '<ellipse cx="22" cy="78" rx="14" ry="22" fill="#fff" transform="rotate(-20 22 78)"/><ellipse cx="78" cy="78" rx="14" ry="22" fill="#fff" transform="rotate(20 78 78)"/>';
-    x += '<ellipse cx="50" cy="133" rx="27" ry="4.5" fill="rgba(0,0,0,.3)"/>';
+    x += bl(50, 131, 27, 4.2, "#000", ".32");
+    if (c.ac === 7) x += '<ellipse cx="17" cy="82" rx="14" ry="24" fill="#f4f4f8" transform="rotate(-22 17 82)"/><ellipse cx="83" cy="82" rx="14" ry="24" fill="#f4f4f8" transform="rotate(22 83 82)"/>';
+    if (c.hs === 2) x += P('<rect x="18" y="22" width="64" height="66" rx="28" fill="' + H + '"/>');
     // celana dan sepatu
-    const legS = '<rect x="35" y="98" width="13" height="32" rx="5" fill="' + S + '"/><rect x="52" y="98" width="13" height="32" rx="5" fill="' + S + '"/>';
-    if (c.bt === 1) x += legS + '<rect x="35" y="98" width="13" height="17" rx="4" fill="' + B + '"/><rect x="52" y="98" width="13" height="17" rx="4" fill="' + B + '"/>';
-    else if (c.bt === 2) x += legS + '<path d="M31 98h38l7 22H24z" fill="' + B + '"/>';
-    else x += '<rect x="35" y="98" width="13" height="32" rx="5" fill="' + B + '"/><rect x="52" y="98" width="13" height="32" rx="5" fill="' + B + '"/>';
-    x += OV('<rect x="35" y="98" width="13" height="32" rx="5" fill="#000"/><rect x="52" y="98" width="13" height="32" rx="5" fill="#000"/>') + D3('<ellipse cx="41" cy="131" rx="8" ry="4" fill="#222"/><ellipse cx="59" cy="131" rx="8" ry="4" fill="#222"/>');
-    // lengan dan baju
-    const longSl = c.tp === 4;
-    x += '<rect x="23" y="70" width="10" height="28" rx="5" fill="' + (longSl ? T : S) + '"/><rect x="67" y="70" width="10" height="28" rx="5" fill="' + (longSl ? T : S) + '"/>';
-    x += OV('<rect x="23" y="70" width="10" height="28" rx="5" fill="#000"/><rect x="67" y="70" width="10" height="28" rx="5" fill="#000"/>');
-    x += '<path d="M32 68q18-6 36 0l3 32H29z" fill="' + (c.tp === 5 ? "#1e1b4b" : T) + '"/>' + OV('<path d="M32 68q18-6 36 0l3 32H29z" fill="#000"/>');
-    if (!longSl) x += '<circle cx="28" cy="74" r="6.5" fill="' + (c.tp === 5 ? "#1e1b4b" : T) + '"/><circle cx="72" cy="74" r="6.5" fill="' + (c.tp === 5 ? "#1e1b4b" : T) + '"/>';
-    if (c.tp === 1) x += line("M36 67q14 12 28 0", 4, "rgba(0,0,0,.25)") + '<rect x="40" y="86" width="20" height="9" rx="4" fill="rgba(0,0,0,.18)"/>';
-    if (c.tp === 2) x += '<path d="M42 67l8 10 8-10z" fill="#fff"/><circle cx="50" cy="84" r="1.4" fill="#fff"/><circle cx="50" cy="92" r="1.4" fill="#fff"/>';
-    if (c.tp === 3) x += line("M30 78h40M30 88h40", 3, "rgba(255,255,255,.8)");
-    if (c.tp === 4) x += line("M50 68v32", 2, "#fff") + '<path d="M29 100l3-32 6 1-2 31zM71 100l-3-32-6 1 2 31z" fill="rgba(0,0,0,.2)"/>';
-    if (c.tp === 5) x += star(42, 80, 1.4, "#fde047") + star(58, 90, 1.2, "#fde047") + star(50, 74, 1, "#fde047");
-    if (c.bt === 3) x += line("M38 69v15M62 69v15", 4, B) + '<rect x="36" y="84" width="28" height="16" rx="3" fill="' + B + '"/>';
-    // leher, rambut belakang, telinga, kepala
-    x += '<rect x="44" y="60" width="12" height="10" fill="' + S + '"/>';
-    if (c.hs === 2) x += D3('<rect x="25" y="22" width="50" height="52" rx="20" fill="' + H + '"/>');
-    x += '<ellipse cx="50" cy="64" rx="9" ry="3.5" fill="rgba(0,0,0,.22)"/><circle cx="27" cy="44" r="4.5" fill="' + S + '"/><circle cx="73" cy="44" r="4.5" fill="' + S + '"/><circle cx="50" cy="42" r="23" fill="' + S + '"/>' + OV('<circle cx="50" cy="42" r="23" fill="#000"/>');
-    // wajah
+    const leg = (lx, h, col) => '<rect x="' + lx + '" y="100" width="12" height="' + h + '" rx="6" fill="' + col + '"/>';
+    if (c.bt === 1) x += P(leg(37, 28, S)) + P(leg(51, 28, S)) + P(leg(37, 14, B)) + P(leg(51, 14, B));
+    else if (c.bt === 2) x += P(leg(37, 28, S)) + P(leg(51, 28, S)) + P('<path d="M32 100h36l9 19H23z" fill="' + B + '"/>');
+    else x += P(leg(37, 28, B)) + P(leg(51, 28, B));
+    x += P('<ellipse cx="43" cy="129" rx="9" ry="4.6" fill="#2a2a33"/><ellipse cx="57" cy="129" rx="9" ry="4.6" fill="#2a2a33"/>');
+    // lengan
+    const AR = c.tp === 4 ? T : S;
+    x += '<g transform="rotate(8 29 78)">' + P('<rect x="23" y="76" width="11" height="27" rx="5.5" fill="' + AR + '"/>') + '</g><g transform="rotate(-8 71 78)">' + P('<rect x="66" y="76" width="11" height="27" rx="5.5" fill="' + AR + '"/>') + "</g>";
+    if (c.tp === 4) x += '<circle cx="25" cy="104" r="5" fill="' + S + '"/><circle cx="75" cy="104" r="5" fill="' + S + '"/>';
+    // badan
+    const TC = c.tp === 5 ? "#1e1b4b" : T;
+    x += P('<path d="M33 74q17-7 34 0l4 33q-21 6-42 0z" fill="' + TC + '"/>', [42, 84, 6, 9]);
+    if (c.tp !== 4) x += P('<circle cx="29" cy="80" r="7" fill="' + TC + '"/><circle cx="71" cy="80" r="7" fill="' + TC + '"/>');
+    if (c.tp === 1) x += line("M38 74q12 9 24 0", 4.5, "rgba(0,0,0,.28)") + '<rect x="40" y="92" width="20" height="10" rx="5" fill="rgba(0,0,0,.2)"/>';
+    if (c.tp === 2) x += '<path d="M41 73l9 11 9-11z" fill="#fff"/><circle cx="50" cy="90" r="1.5" fill="#fff"/><circle cx="50" cy="98" r="1.5" fill="#fff"/>';
+    if (c.tp === 3) x += line("M32 86h36M31.5 96h37", 3.2, "rgba(255,255,255,.75)");
+    if (c.tp === 4) x += line("M50 74v33", 2.2, "#fff") + '<path d="M30 107l3-33 7 1-3 32zM70 107l-3-33-7 1 3 32z" fill="rgba(0,0,0,.2)"/>';
+    if (c.tp === 5) x += star(42, 88, 1.5, "#fde047") + star(58, 98, 1.3, "#fde047") + star(50, 80, 1.1, "#fde047");
+    if (c.bt === 3) x += line("M39 76v14M61 76v14", 4.5, B) + P('<rect x="37" y="90" width="26" height="17" rx="4" fill="' + B + '"/>');
+    // kepala (sedikit miring, berbeda tiap avatar agar tidak kaku)
+    const tilt = ((c.hc || 0) * 3 + (c.sk || 0) * 2 + (c.tc || 0)) % 7 - 3;
+    x += '<g transform="rotate(' + (tilt * 1.2) + ' 50 76)">';
+    x += bl(50, 74, 18, 4, "#000", ".28");
+    x += P('<circle cx="21" cy="50" r="5.5" fill="' + S + '"/><circle cx="79" cy="50" r="5.5" fill="' + S + '"/>');
+    x += P('<ellipse cx="50" cy="46" rx="30" ry="27" fill="' + S + '"/>', [38, 33, 10, 5.5]);
+    if (c.ex === 1) x += bl(32, 59, 5.5, 3.6, "#ff6f8a", ".5");
+    if (c.ex === 1) x += bl(68, 59, 5.5, 3.6, "#ff6f8a", ".5");
+    if (c.ex === 2) [[31, 57], [35, 60], [29, 61], [69, 57], [65, 60], [71, 61]].forEach(q => { x += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="1" fill="#a0522d"/>'; });
+    if (c.ex === 3) x += star(32, 59, 2, "#f472b6") + star(68, 59, 2, "#f472b6");
     const E = pose === "sleep" ? 3 : pose === "happy" ? 1 : pose === "love" ? -1 : pose === "shock" ? 5 : c.ey;
-    const eye = ex => E === 1 ? line("M" + (ex - 4) + " 46q4-6 8 0")
-      : E === 2 ? '<circle cx="' + ex + '" cy="44" r="3.6" fill="#222"/><circle cx="' + (ex + 1.2) + '" cy="42.8" r="1.2" fill="#fff"/>'
-      : E === 3 ? line("M" + (ex - 4) + " 45h8")
-      : E === 4 ? star(ex, 44, 2, "#f59e0b")
-      : E === 5 ? '<circle cx="' + ex + '" cy="44" r="4.2" fill="#fff" stroke="#222" stroke-width="1.5"/><circle cx="' + ex + '" cy="44" r="1.6" fill="#222"/>'
-      : E === -1 ? heart(ex, 44, 1.1, "#ef4444")
-      : '<ellipse cx="' + ex + '" cy="44" rx="3.3" ry="3.9" fill="#fff"/><circle cx="' + ex + '" cy="44.4" r="2.6" fill="#3b2a20"/><circle cx="' + ex + '" cy="44.4" r="1.3" fill="#000"/><circle cx="' + (ex + 1) + '" cy="43" r=".9" fill="#fff"/>';
-    x += eye(42) + eye(58) + line("M50 47q2 2.5-.5 3.2", 1.4, "rgba(0,0,0,.28)");
-    if (pose !== "angry") x += line("M38 38.5q4-2.5 8 0M54 38.5q4-2.5 8 0", 1.8, H);
-    if (pose === "angry") x += line("M37 38l9 3M63 38l-9 3", 2.4);
-    if (pose === "sad") x += '<path d="M38 50q-2 4 0 5q2-1 0-5z" fill="#60a5fa"/>';
-    if (pose === "sleep") x += line("M70 24h8l-8 9h8", 2, "#fff");
-    const Mo = { happy: 1, sad: 5, angry: 3, shock: 2, love: 0, sleep: 6 }[pose], MC = "#7a2e2e";
-    const mm = Mo == null ? c.mo : Mo;
-    x += mm === 1 ? '<path d="M43 52h14q-1 9-7 9t-7-9z" fill="' + MC + '"/>'
-      : mm === 2 ? '<ellipse cx="50" cy="55" rx="3.2" ry="4" fill="' + MC + '"/>'
-      : mm === 3 ? line("M45 56h10", 2.2, MC)
-      : mm === 4 ? line("M44 53q3 4 6 0q3 4 6 0", 2, MC)
-      : mm === 5 ? line("M44 58q6-6 12 0", 2.2, MC)
-      : mm === 6 ? '<ellipse cx="50" cy="55" rx="2" ry="2.4" fill="' + MC + '"/>'
-      : line("M44 53q6 6 12 0", 2.2, MC);
-    if (c.ex === 1) x += '<circle cx="36" cy="51" r="4" fill="#ff7a8a" opacity=".45"/><circle cx="64" cy="51" r="4" fill="#ff7a8a" opacity=".45"/>';
-    if (c.ex === 2) x += '<circle cx="35" cy="50" r=".9" fill="#a0522d"/><circle cx="38" cy="52" r=".9" fill="#a0522d"/><circle cx="33" cy="53" r=".9" fill="#a0522d"/><circle cx="65" cy="50" r=".9" fill="#a0522d"/><circle cx="62" cy="52" r=".9" fill="#a0522d"/><circle cx="67" cy="53" r=".9" fill="#a0522d"/>';
-    if (c.ex === 3) x += star(35, 51, 1.7, "#f472b6") + star(65, 51, 1.7, "#f472b6");
-    // rambut depan
-    const cap = D3('<path d="M26 42C24 24 36 17 50 17s26 7 24 25c-6-9-14-13-24-13s-18 4-24 13z" fill="' + H + '"/>');
+    const eye = ex => E === 1 ? line("M" + (ex - 4.5) + " 51q4.5-6.5 9 0", 2.4)
+      : E === 2 ? '<ellipse cx="' + ex + '" cy="49" rx="3.7" ry="4.6" fill="' + INK + '"/><circle cx="' + (ex + 1.2) + '" cy="47.4" r="1.3" fill="#fff"/><circle cx="' + (ex - 1.2) + '" cy="51" r=".7" fill="#fff"/>'
+      : E === 3 ? line("M" + (ex - 4) + " 50h8", 2.4)
+      : E === 4 ? star(ex, 49, 2.3, "#f59e0b")
+      : E === 5 ? '<circle cx="' + ex + '" cy="49" r="5" fill="#fff" stroke="' + INK + '" stroke-width="1.6"/><circle cx="' + ex + '" cy="49" r="1.8" fill="' + INK + '"/>'
+      : E === -1 ? heart(ex, 49, 1.25, "#ef4444")
+      : '<ellipse cx="' + ex + '" cy="49" rx="2.7" ry="3.5" fill="' + INK + '"/><circle cx="' + (ex + .9) + '" cy="47.6" r=".9" fill="#fff"/>';
+    x += eye(39) + eye(61);
+    if (pose === "angry") x += line("M32 42l11 4M68 42l-11 4", 2.6);
+    if (pose === "sad") x += '<path d="M35 55q-2.5 5 0 6.5q2.5-1.5 0-6.5z" fill="#60a5fa"/>';
+    if (pose === "sleep") x += line("M74 22h9l-9 10h9", 2.2, "#fff");
+    const Mo = { happy: 1, sad: 5, angry: 3, shock: 2, love: 0, sleep: 6 }[pose], MC = "#7a2e2e", mm = Mo == null ? c.mo : Mo;
+    x += mm === 1 ? '<path d="M43 58h14q-1 9-7 9t-7-9z" fill="' + MC + '"/><path d="M46 63q4 3 8 0" fill="#e86a7a"/>'
+      : mm === 2 ? '<ellipse cx="50" cy="61" rx="3.4" ry="4.2" fill="' + MC + '"/>'
+      : mm === 3 ? line("M45 61h10", 2.4, MC)
+      : mm === 4 ? line("M43 58q3.5 5 7 0q3.5 5 7 0", 2.2, MC)
+      : mm === 5 ? line("M44 63q6-6 12 0", 2.4, MC)
+      : mm === 6 ? '<ellipse cx="50" cy="61" rx="2.2" ry="2.7" fill="' + MC + '"/>'
+      : line("M44 59q6 6 12 0", 2.4, MC);
+    // rambut
+    const cap = P('<path d="M20 50C17 24 33 12 50 12s33 12 30 38c-3-10-8-17-14-21-8 4-22 6-32 0-5 4-11 11-14 21z" fill="' + H + '"/>', [38, 22, 11, 4.5]);
     if (c.hs === 1 || c.hs === 2) x += cap;
-    if (c.hs === 3) x += D3('<path d="M26 42V22l8 7 4-11 8 8 3-12 5 12 8-8 4 11 8-7v20c-6-9-14-13-24-13s-18 4-24 13z" fill="' + H + '"/>');
-    if (c.hs === 4) x += D3('<circle cx="50" cy="13" r="9" fill="' + H + '"/>') + cap;
-    if (c.hs === 5){ [[28, 34], [36, 24], [50, 19], [64, 24], [72, 34], [27, 46], [73, 46]].forEach(q => { x += D3('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="9" fill="' + H + '"/>'); }); x += cap; }
-    if (c.hs === 6) x += '<path d="M26 42C24 28 33 22 31 8c8 6 8 12 12 10 2-6 0-10 5-16 3 9 11 11 12 20 3-3 4-6 3-10 8 8 8 20 8 30-6-9-14-13-24-13s-18 4-24 13z" fill="url(#skg)"/>';
+    if (c.hs === 3) x += P('<path d="M20 50V26l10 8 4-15 10 10 6-16 6 16 10-10 4 15 10-8v24c-3-10-8-17-14-21-8 4-22 6-32 0-5 4-11 11-14 21z" fill="' + H + '"/>', [36, 26, 9, 4]);
+    if (c.hs === 4) x += P('<circle cx="50" cy="9" r="10" fill="' + H + '"/>', [46, 6, 4, 3]) + cap;
+    if (c.hs === 5){ [[24, 34], [34, 21], [50, 15], [66, 21], [76, 34], [21, 52], [79, 52]].forEach(q => { x += P('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="11" fill="' + H + '"/>', [q[0] - 3, q[1] - 4, 4, 3]); }); x += cap; }
+    if (c.hs === 6) x += '<path d="M20 50C17 34 28 26 25 8c9 7 10 14 14 12 3-8 0-13 6-19 3 10 12 12 14 22 4-4 5-8 4-13 10 8 14 22 17 41-3-10-8-17-14-21-8 4-22 6-32 0-5 4-11 11-14 21z" fill="url(#skg)"/>';
     // kacamata
-    if (c.gl === 1) x += '<circle cx="42" cy="44" r="6.5" fill="none" stroke="#222" stroke-width="1.8"/><circle cx="58" cy="44" r="6.5" fill="none" stroke="#222" stroke-width="1.8"/>' + line("M48.5 44h3", 1.8);
-    if (c.gl === 2) x += '<rect x="35.5" y="38.5" width="13" height="11" rx="2" fill="none" stroke="#222" stroke-width="1.8"/><rect x="51.5" y="38.5" width="13" height="11" rx="2" fill="none" stroke="#222" stroke-width="1.8"/>' + line("M48.5 43h3", 1.8);
-    if (c.gl === 3) x += '<rect x="34" y="39" width="15" height="10" rx="4" fill="#111"/><rect x="51" y="39" width="15" height="10" rx="4" fill="#111"/>' + line("M49 43h2", 2, "#111") + line("M37 42l4-1", 1.4, "#888");
-    if (c.gl === 4) x += star(42, 44, 2.9, "#fbbf24") + star(58, 44, 2.9, "#fbbf24");
-    if (c.gl === 5) x += heart(42, 44, 1.6, "#ec4899") + heart(58, 44, 1.6, "#ec4899");
+    if (c.gl === 1) x += '<circle cx="39" cy="49" r="8" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="2"/><circle cx="61" cy="49" r="8" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="2"/>' + line("M47 49h6", 2);
+    if (c.gl === 2) x += '<rect x="30" y="42" width="17" height="14" rx="3" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="2"/><rect x="53" y="42" width="17" height="14" rx="3" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="2"/>' + line("M47 47h6", 2);
+    if (c.gl === 3) x += P('<rect x="29" y="43" width="19" height="13" rx="5" fill="#15151c"/><rect x="52" y="43" width="19" height="13" rx="5" fill="#15151c"/>') + line("M48 47h4", 2.4, "#15151c") + line("M33 46l5-1", 1.6, "#8a8a99");
+    if (c.gl === 4) x += star(39, 49, 3.5, "#fbbf24") + star(61, 49, 3.5, "#fbbf24");
+    if (c.gl === 5) x += heart(39, 49, 1.9, "#ec4899") + heart(61, 49, 1.9, "#ec4899");
     // topi
-    if (c.ht === 1) x += '<path d="M26 34C26 14 74 14 74 34z" fill="#ef4444"/><rect x="25" y="31" width="50" height="7" rx="3" fill="#b91c1c"/><circle cx="50" cy="15" r="5" fill="#fff"/>';
-    if (c.ht === 2) x += '<path d="M27 34C27 14 73 14 73 34z" fill="#3b82f6"/><path d="M60 33h22q-2 6-12 5z" fill="#1d4ed8"/>';
-    if (c.ht === 3) x += '<rect x="34" y="2" width="32" height="28" rx="2" fill="#111"/><rect x="24" y="28" width="52" height="6" rx="3" fill="#111"/><rect x="34" y="22" width="32" height="5" fill="#ef4444"/>';
-    if (c.ht === 4) x += '<path d="M30 30l-2-18 12 8 10-12 10 12 12-8-2 18z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>';
-    if (c.ht === 5) x += '<ellipse cx="50" cy="32" rx="34" ry="7" fill="#92400e"/><path d="M34 32C34 14 66 14 66 32z" fill="#b45309"/>';
-    if (c.ht === 6) x += '<ellipse cx="50" cy="32" rx="32" ry="6" fill="#4c1d95"/><path d="M34 32L50 2 66 32z" fill="#6d28d9"/>' + star(50, 20, 2, "#fde047");
+    if (c.ht === 1) x += P('<path d="M21 36C21 6 79 6 79 36z" fill="#ef4444"/>', [38, 18, 10, 5]) + P('<rect x="19" y="30" width="62" height="11" rx="5.5" fill="#b91c1c"/>') + P('<circle cx="50" cy="9" r="6.5" fill="#f5f5f5"/>');
+    if (c.ht === 2) x += P('<path d="M22 36C22 9 78 9 78 36z" fill="#3b82f6"/>', [38, 20, 10, 5]) + P('<path d="M60 34h27q-3 9-17 8z" fill="#1d4ed8"/>');
+    if (c.ht === 3) x += P('<rect x="35" y="2" width="30" height="28" rx="3" fill="#18181f"/>', [42, 12, 4, 7]) + P('<rect x="23" y="28" width="54" height="9" rx="4.5" fill="#18181f"/>') + '<rect x="35" y="21" width="30" height="6" fill="#ef4444"/>';
+    if (c.ht === 4) x += P('<path d="M28 36l-3-24 14 10 11-16 11 16 14-10-3 24z" fill="#fbbf24"/>', [40, 24, 8, 4]);
+    if (c.ht === 5) x += P('<ellipse cx="50" cy="35" rx="40" ry="8.5" fill="#92400e"/>') + P('<path d="M31 35C31 11 69 11 69 35z" fill="#b45309"/>', [42, 22, 8, 4]);
+    if (c.ht === 6) x += P('<ellipse cx="50" cy="35" rx="35" ry="7.5" fill="#4c1d95"/>') + P('<path d="M34 35L50 1 66 35z" fill="#6d28d9"/>', [45, 18, 4, 8]) + star(50, 22, 2.3, "#fde047");
     // aksesoris kepala
-    if (c.ac === 1) x += '<path d="M66 26l-9-6v12zM66 26l9-6v12z" fill="#ec4899"/><circle cx="66" cy="26" r="3" fill="#be185d"/>';
-    if (c.ac === 2){ [[0, -6], [6, -2], [4, 5], [-4, 5], [-6, -2]].forEach(q => { x += '<circle cx="' + (68 + q[0]) + '" cy="' + (24 + q[1]) + '" r="4.5" fill="#f9a8d4"/>'; }); x += '<circle cx="68" cy="24" r="3.5" fill="#fde047"/>'; }
-    if (c.ac === 3) x += '<path d="M28 34L30 12l14 11zM72 34L70 12 56 23z" fill="' + H + '"/><path d="M32 28l1-10 7 6zM68 28l-1-10-7 6z" fill="#fda4af"/>';
-    if (c.ac === 4) x += line("M24 46C22 10 78 10 76 46", 4, "#111") + '<rect x="19" y="40" width="9" height="16" rx="4" fill="#ef4444"/><rect x="72" y="40" width="9" height="16" rx="4" fill="#ef4444"/>';
-    if (c.ac === 5) x += '<path d="M32 26L26 10l12 10zM68 26l6-16-12 10z" fill="#dc2626"/>';
-    if (c.ac === 6) x += '<ellipse cx="50" cy="12" rx="17" ry="5" fill="none" stroke="#fbbf24" stroke-width="3.5"/>';
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (o.full ? "0 0 100 140" : "14 0 72 72") + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + x + "</svg>";
+    if (c.ac === 1) x += P('<path d="M68 24l-11-7v14zM68 24l11-7v14z" fill="#ec4899"/><circle cx="68" cy="24" r="4" fill="#be185d"/>');
+    if (c.ac === 2){ [[0, -7], [7, -2], [4, 6], [-4, 6], [-7, -2]].forEach(q => { x += P('<circle cx="' + (70 + q[0]) + '" cy="' + (25 + q[1]) + '" r="5.5" fill="#f9a8d4"/>'); }); x += '<circle cx="70" cy="25" r="4" fill="#fde047"/>'; }
+    if (c.ac === 3) x += P('<path d="M24 34L27 7l18 14zM76 34L73 7 55 21z" fill="' + H + '"/>') + '<path d="M29 28l2-13 9 7zM71 28l-2-13-9 7z" fill="#fda4af"/>';
+    if (c.ac === 4) x += line("M21 50C18 4 82 4 79 50", 5, "#18181f") + P('<rect x="14" y="42" width="11" height="19" rx="5" fill="#ef4444"/><rect x="75" y="42" width="11" height="19" rx="5" fill="#ef4444"/>');
+    if (c.ac === 5) x += P('<path d="M30 28L23 8l15 12zM70 28l7-20-15 12z" fill="#dc2626"/>');
+    if (c.ac === 6) x += '<ellipse cx="50" cy="9" rx="20" ry="5.5" fill="none" stroke="#fbbf24" stroke-width="4"/>';
+    x += "</g>";
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (o.full ? "0 0 100 140" : "5 0 90 90") + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + x + "</svg>";
   }
-  function paintAv(node, cfg, pose){ node.style.background = AV_BG[cfg.bg] || AV_BG[0]; node.innerHTML = avSvg(cfg, { pose }); }
+  function paintAv(node, cfg, pose, hq){ node.style.background = AV_BG[cfg.bg] || AV_BG[0]; node.innerHTML = avSvg(cfg, { pose, hq }); }
 
   // ----- Talpoint, misi harian, runtunan terbaik -----
   function pSave(data){
@@ -2006,7 +2013,7 @@ function boot(cfg){
   function skCelebrate(other, from, to){
     const o = $("#skCele"), n = $("#skCeleN");
     $("#skCeleFl").innerHTML = skFlameSvg(150);
-    { const row = $("#skCeleAv"); row.textContent = ""; [me, other].forEach(u => { const a = el("div", "av"); paintAv(a, avOf(u), "happy"); row.append(a); }); }
+    { const row = $("#skCeleAv"); row.textContent = ""; [me, other].forEach(u => { const a = el("div", "av"); paintAv(a, avOf(u), "happy", 1); row.append(a); }); }
     n.classList.remove("pop"); n.textContent = String(from);
     $("#skCeleT").textContent = to <= 1 ? "Api menyala!" : "Runtunan api bertambah!";
     $("#skCeleS").textContent = "Bersama " + dispName(other) + " \u00B7 " + to + " hari berturut-turut" + (to % 10 === 0 && to <= 100 ? " \u00B7 Item avatar baru terbuka!" : "");
@@ -2263,7 +2270,7 @@ function boot(cfg){
       if (m.text) wrap.append(el("span", "cap", m.text));
     } else {
       const sm = stkRe.exec(m.text || "");
-      if (sm){ const a = el("div", "av"); paintAv(a, avOf(m.from), sm[1]); wrap.append(a); }
+      if (sm){ const a = el("div", "av"); paintAv(a, avOf(m.from), sm[1], 1); wrap.append(a); }
       else wrap.textContent = m.text;
     }
     return wrap;
