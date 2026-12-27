@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#14181d">
 <title>Talvo</title>
-<script>try{var t=localStorage.getItem("chatku_theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<script>try{var t=localStorage.getItem("chatku_theme");if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:,">
@@ -50,7 +51,7 @@ input,textarea{font-size:16px}
 .field{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--txt);outline:none}
 .field:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,140,255,.18)}
 .field:disabled{opacity:.6}
-.btn{border:0;border-radius:14px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--accg);color:#fff}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--accg);color:var(--onacc,#fff)}
 .btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .btn.danger{background:transparent;color:#ef4444;border:1px solid #ef4444}
 .btn.sm{padding:8px 14px;font-size:14px}
@@ -77,10 +78,10 @@ textarea.field{min-height:150px;resize:vertical;font-family:ui-monospace,monospa
 .item .name{font-weight:700;font-size:15.5px}
 .item .prev{color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .item .right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font-size:12px;color:var(--sub)}
-.tag{font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--accg);color:#fff;vertical-align:middle;letter-spacing:.06em}
+.tag{font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--accg);color:var(--onacc,#fff);vertical-align:middle;letter-spacing:.06em}
 .dot{width:10px;height:10px;border-radius:50%;background:#22d3ee;box-shadow:0 0 8px #22d3ee}
 .empty{color:var(--sub);text-align:center;padding:40px 30px;font-size:14px;line-height:1.6;white-space:pre-line}
-.fab{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:14px 22px;border:0;border-radius:999px;background:var(--accg);color:#fff;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(91,70,230,.45);cursor:pointer;white-space:nowrap}
+.fab{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:14px 22px;border:0;border-radius:999px;background:var(--accg);color:var(--onacc,#fff);font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(91,70,230,.45);cursor:pointer;white-space:nowrap}
 .fab .pl{font-size:22px;line-height:1;margin-top:-2px}
 
 #chat header.bar{padding-left:8px}
@@ -100,7 +101,7 @@ textarea.field{min-height:150px;resize:vertical;font-family:ui-monospace,monospa
 .composer{display:flex;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);align-items:flex-end;flex:none}
 .composer textarea{flex:1;border:1px solid var(--line);border-radius:22px;padding:10px 16px;background:var(--field);color:var(--txt);resize:none;max-height:96px;outline:none;line-height:1.3;font-size:15px}
 .composer textarea:focus{border-color:var(--acc)}
-.send{width:42px;height:42px;border-radius:14px;border:0;background:var(--accg);color:#fff;font-size:20px;font-weight:700;cursor:pointer;flex:none}
+.send{width:42px;height:42px;border-radius:14px;border:0;background:var(--accg);color:var(--onacc,#fff);font-size:20px;font-weight:700;cursor:pointer;flex:none}
 
 .scroll{flex:1;overflow:auto;padding:4px 16px 30px}
 .sec{padding:16px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
@@ -110,7 +111,7 @@ textarea.field{min-height:150px;resize:vertical;font-family:ui-monospace,monospa
 .prof-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .seg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 .seg button{flex:1;padding:12px;border:0;background:transparent;color:var(--txt);font-size:15px;cursor:pointer}
-.seg button.on{background:var(--accg);color:#fff;font-weight:700}
+.seg button.on{background:var(--accg);color:var(--onacc,#fff);font-weight:700}
 .walls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .wall{aspect-ratio:3/4;border-radius:12px;border:2px solid var(--line);cursor:pointer;position:relative;overflow:hidden;background:var(--bg)}
 .wall.on{border-color:var(--acc)}
@@ -156,7 +157,7 @@ textarea.field{min-height:150px;resize:vertical;font-family:ui-monospace,monospa
 .ovl.show{display:flex}
 #attPrev{display:flex;flex-direction:column;align-items:center;gap:6px}
 .attimg{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#000}
-.filebig{width:64px;height:72px;border-radius:14px;background:var(--accg);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.filebig{width:64px;height:72px;border-radius:14px;background:var(--accg);color:var(--onacc,#fff);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
 .fnm{font-weight:600;word-break:break-all;text-align:center}
 .fsz{font-size:12px;color:var(--sub)}
 #viewer{position:absolute;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:40}
@@ -169,7 +170,7 @@ textarea.field{min-height:150px;resize:vertical;font-family:ui-monospace,monospa
 .cap{display:block;margin-top:6px}
 .aud{display:flex;align-items:center;gap:10px;min-width:200px}
 .aplay{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:inherit;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer}
-.msg.them .aplay{background:var(--accg);color:#fff}
+.msg.them .aplay{background:var(--accg);color:var(--onacc,#fff)}
 .atrack{flex:1;height:5px;border-radius:3px;background:rgba(128,128,128,.35);overflow:hidden}
 .afill{height:100%;width:0;background:#fff;border-radius:3px}
 .msg.them .afill{background:var(--acc)}
@@ -186,7 +187,7 @@ textarea.field{min-height:150px;resize:vertical;font-family:ui-monospace,monospa
 .fbgo{margin-top:10px;font-weight:700;color:var(--acc);font-size:14px}
 .fbitem{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px}
 .fbmeta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub);flex-wrap:wrap}
-.fbtag{padding:2px 8px;border-radius:8px;background:var(--accg);color:#fff;font-weight:700}
+.fbtag{padding:2px 8px;border-radius:8px;background:var(--accg);color:var(--onacc,#fff);font-weight:700}
 .fbtag.bug{background:#ef4444}.fbtag.lainnya{background:#64748b}
 .fbtext{margin-top:6px;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.5}
 .fbdel{margin-top:8px;background:none;border:0;color:#ef4444;font-size:12px;cursor:pointer;padding:0}
@@ -215,7 +216,7 @@ textarea.field{min-height:150px;resize:vertical;font-family:ui-monospace,monospa
 .sav .av{box-sizing:content-box;border:2px solid var(--card)}
 .sav.none .av{border:0}
 .item.me-story .av{width:44px;height:44px}
-.addst{width:36px;height:36px;border-radius:12px;border:0;background:var(--accg);color:#fff;font-size:22px;line-height:1;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.addst{width:36px;height:36px;border-radius:12px;border:0;background:var(--accg);color:var(--onacc,#fff);font-size:22px;line-height:1;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
 #stCreate{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:35}
 #stCreate.show{display:flex}
 #stcFrame{position:relative;width:100%;max-width:300px;margin:0 auto;aspect-ratio:9/14;max-height:50vh;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#000}
@@ -420,43 +421,51 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
 @keyframes skEmber{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 @media (prefers-reduced-motion:reduce){.skf,.skc-fl,.skc-n{animation:none!important}}
 
-/* ===== avatar, Talpoint, gacha, stiker ===== */
-.av svg{width:100%;height:100%;display:block}
-#btnAv{padding:0;background:none;border:0;display:flex;align-items:center;cursor:pointer}
-#btnAv .av{width:34px;height:34px;border-radius:11px}
-#avEdit .scroll{flex:1;overflow:auto;padding:12px 14px 30px}
-.tp{display:flex;align-items:center;gap:6px;margin-left:auto;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px 11px;font-weight:800;font-size:14px;color:#f59e0b;cursor:pointer}
-.tp i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#f59e0b);border:1px solid #b45309;display:inline-block}
-.avp{width:170px;height:238px;margin:0 auto 12px;border-radius:26px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
-.avp svg{width:100%;height:100%;display:block;transform-origin:50% 100%;animation:avBreath 3.2s ease-in-out infinite}
-.avp{touch-action:pan-y;transition:transform .15s ease-out;will-change:transform}
-@keyframes avBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.014)}}
-@media (prefers-reduced-motion:reduce){.avp svg{animation:none}}
-.avt{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
-.avt button{flex:none;padding:8px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:13.5px;font-weight:600}
-.avt button.on{background:var(--acc);color:#fff;border-color:transparent}
-.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}
-.avo{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;border:2px solid var(--line);padding:0;background:none;cursor:pointer}
-.avo.on{border-color:var(--acc)}
-.avo svg{width:100%;height:100%;display:block}
-.avo.lk svg{opacity:.35;filter:grayscale(1)}
-.avo em{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:10px;font-weight:700;text-align:center;background:rgba(0,0,0,.65);color:#fff;padding:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.avo.pop{animation:skPop .5s cubic-bezier(.2,1.6,.4,1) both}
-.avc{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
-.avc button{width:30px;height:30px;border-radius:10px;border:2px solid var(--line);padding:0}
-.avc button.on{border-color:var(--txt)}
-#gcCard{align-items:stretch;text-align:left;max-height:88%;overflow:auto}
-#gcCard .btn{width:100%}
-#gcCard h3{text-align:center}
-.gbox{align-self:center;animation:skShake .45s ease-in-out 3}
-#stkTray{display:none;gap:8px;padding:8px 10px;overflow-x:auto;background:var(--panel);border-top:1px solid var(--line);flex:none}
-#stkTray.show{display:flex}
-#stkTray .av{width:64px;height:64px;border-radius:16px;cursor:pointer}
-.msg.stk{background:none!important;border:0!important;padding:2px 0}
-.msg.stk .av{width:112px;height:112px;border-radius:24px}
-.msg.stk .meta,.msg.stk .meta *{color:var(--sub)!important}
-.skc-av{display:flex;gap:10px;margin-bottom:8px}
-.skc-av .av{width:68px;height:68px;border-radius:20px;border:2px solid rgba(255,255,255,.5)}
+
+/* ===== beranda, dock, pengaturan baru ===== */
+#list .bt h1{font-family:Fraunces,Georgia,'Iowan Old Style',serif;font-weight:600}
+#homePane{flex:1;overflow:auto;padding:6px 16px 120px;display:none}
+#list.tab-home #homePane{display:block}
+#list.tab-home #chatList,#list.tab-home #storiesPane{display:none}
+#list.tab-home header.bar .bt{display:flex;flex-direction:column-reverse}
+#list.tab-home header.bar .who{font-size:12.5px}
+#storiesPane{padding-bottom:120px}
+.sf{font-family:Fraunces,Georgia,'Iowan Old Style',serif}
+.hm-hero{border-radius:26px;background:var(--card);border:1px solid var(--line);padding:18px;margin-top:8px;cursor:pointer}
+.hm-hh{display:flex;align-items:center;gap:14px}
+.hm-fl{width:60px;height:60px;border-radius:20px;background:var(--accsoft);display:grid;place-items:center;flex:none}
+.hm-lb{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.hm-n{font-size:30px;line-height:1.1;margin-top:2px}.hm-w{font-size:15px;color:var(--sub);font-family:system-ui,sans-serif}
+.hm-chips{display:flex;gap:8px;margin-top:14px}
+.hm-ch{flex:1;min-width:0;border-radius:16px;background:var(--card2);border:1px solid transparent;padding:10px 4px;text-align:center;font-size:12.5px;color:var(--txt);cursor:pointer}
+.hm-ch.risk{border-color:var(--acc)}.hm-ch .av{width:36px;height:36px;margin:0 auto 6px;font-size:14px}
+.hm-cn{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--sub);margin-top:3px}.hm-ch.risk .hm-cn{color:var(--acc)}
+.hm-warn{margin-top:12px;font-size:12.5px;color:var(--acc)}.hm-ok{margin-top:12px;font-size:12.5px;color:var(--sub)}
+.hm-sec{display:flex;align-items:baseline;justify-content:space-between;padding:18px 8px 8px}.hm-r{font-size:12px;color:var(--sub)}
+.hm-card{background:var(--card);border-radius:22px;padding:4px 16px;border:1px solid var(--line)}
+.hm-rp{display:flex;align-items:center;gap:12px;height:62px}.hm-rp+.hm-rp{border-top:1px solid var(--line)}.hm-rp .av{width:42px;height:42px;flex:none}
+.hm-rm{flex:1;min-width:0}.hm-rm b{display:block;font-size:14.5px}.hm-rm span{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-bt{height:34px;border-radius:17px;background:var(--accg);color:var(--onacc,#fff);padding:0 14px;font-weight:700;font-size:13px;border:0;cursor:pointer}
+.hm-st{display:flex;gap:14px;overflow-x:auto;padding:0 8px}.hm-s{width:60px;flex:none;text-align:center;font-size:12px;color:var(--sub);cursor:pointer}
+.hm-man{margin-top:16px;border-radius:22px;border:1px solid var(--line);background:var(--card);padding:14px 16px}
+.hm-chip{height:34px;border-radius:17px;border:1px solid var(--line);padding:0 13px;display:inline-flex;align-items:center;font-size:13px;white-space:nowrap;background:none;color:var(--txt);cursor:pointer}
+.hm-empty{color:var(--sub);font-size:13.5px;padding:12px 4px;line-height:1.5}
+#dock{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:312px;max-width:calc(100% - 24px);height:64px;border-radius:32px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:space-around;padding:0 10px;box-sizing:border-box;z-index:5}
+.di{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--sub);cursor:pointer}.di.on{color:var(--acc);background:var(--card2)}
+.dp{width:46px;height:46px;border-radius:50%;border:0;background:var(--accg);color:var(--onacc,#fff);display:grid;place-items:center;cursor:pointer}
+.di #navDot{top:8px;right:8px;left:auto;bottom:auto}
+.sgm{display:flex;background:var(--bg);border-radius:14px;padding:4px}.sgm button{flex:1;height:38px;border:0;border-radius:11px;background:none;color:var(--sub);font-weight:600;font-size:14px;cursor:pointer}.sgm button.on{background:var(--accg);color:var(--onacc,#fff)}
+.accrow{display:flex;justify-content:space-between}.accrow button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer}.accrow button.on{box-shadow:0 0 0 3px var(--card),0 0 0 5px currentColor}
+.fsr{display:flex;align-items:center;gap:12px}.fsr input{flex:1;accent-color:var(--acc)}.fsp{background:var(--card2);border-radius:14px 14px 14px 4px;padding:9px 13px;align-self:flex-start}
+.trow{display:flex;align-items:center;gap:12px}.trow>div{flex:1;min-width:0}.trow b{display:block;font-size:15px}.trow span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+.tgl{width:46px;height:28px;border-radius:14px;border:0;background:var(--card2);position:relative;flex:none;cursor:pointer;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--txt);transition:transform .2s}.tgl.on{background:var(--accg)}.tgl.on i{transform:translateX(18px);background:var(--onacc,#fff)}
+.pstat{flex-direction:row;padding:14px 8px}.pstat div{flex:1;text-align:center}.pstat b{display:block;font-size:22px;font-family:Fraunces,Georgia,serif}.pstat span{font-size:11.5px;color:var(--sub)}
+#msgs{zoom:var(--fs,1)}
+#lock{position:fixed;inset:0;z-index:200;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px}#lock.show{display:flex}
+#lkT{font-size:20px;font-weight:700}#lkE{color:var(--sub);font-size:13px;min-height:18px}
+#lkD{display:flex;gap:14px}#lkD i{width:14px;height:14px;border-radius:50%;border:2px solid var(--sub)}#lkD i.on{background:var(--acc);border-color:var(--acc)}
+#lkK{display:grid;grid-template-columns:repeat(3,72px);gap:14px;margin-top:8px}#lkK button{height:72px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:24px;font-weight:600;cursor:pointer}
+#lkX{background:none;border:0;color:var(--sub);font-size:14px;cursor:pointer;padding:8px}
 </style>
 </head>
 <body>
@@ -530,26 +539,20 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
     </section>
 
     <!-- LIST -->
-    <section class="screen" id="list">
+    <section class="screen tab-home" id="list">
       <header class="bar">
-        <img class="mark js-icon" alt="" width="36" height="36"><div class="bt"><h1>Talvo</h1><div class="who" id="meName"></div></div>
-        <button class="icon-btn" id="btnAv" aria-label="Avatar"><div class="av" id="btnAvIn"></div></button>
+        <div class="bt"><h1 id="hTitle">Talvo</h1><div class="who" id="meName"></div></div>
         <button class="icon-btn" id="btnSettings" title="Pengaturan" aria-label="Pengaturan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
       </header>
+      <div id="homePane"></div>
       <div id="chatList"></div>
       <div id="storiesPane"></div>
-      <button class="fab" id="fabAdd" aria-label="Tambah kontak"><span class="pl">+</span> Teman baru</button>
-      <nav id="nav">
-        <div id="navPill"></div>
-        <button class="navb on" id="tabChats" type="button">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-          <span>Obrolan</span>
-        </button>
-        <button class="navb" id="tabStories" type="button">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3.4 3"/><circle cx="12" cy="12" r="3.4"/></svg>
-          <span>Stories</span>
-          <i id="navDot"></i>
-        </button>
+      <nav id="dock">
+        <button class="di on" id="tabHome" type="button" aria-label="Beranda"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button>
+        <button class="di" id="tabChats" type="button" aria-label="Kontak"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button>
+        <button class="di" id="tabStories" type="button" aria-label="Story"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.4 3"/><circle cx="12" cy="12" r="3.4"/></svg><i id="navDot"></i></button>
+        <button class="di" id="tabAi" type="button" aria-label="Mannect"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/></svg></button>
+        <button class="dp" id="dockAdd" type="button" aria-label="Tambah kontak"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       </nav>
     </section>
 
@@ -567,10 +570,8 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
       <div id="skBanner"><span></span><u>Lihat</u></div>
       <div id="msgs"></div>
       <div id="goneBar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><span id="goneTxt"></span></div>
-      <div id="stkTray"></div>
       <div class="composer">
         <button class="ic" id="attachBtn" type="button" aria-label="Lampirkan"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        <button class="ic" id="stkBtn" type="button" aria-label="Stiker avatar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3M9 9.5v.5M15 9.5v.5"/></svg></button>
         <textarea id="msgInput" rows="1" placeholder="Tulis pesan..." maxlength="2000"></textarea>
         <button class="send" id="micBtn" type="button" aria-label="Pesan suara"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <button class="send" id="sendBtn" aria-label="Kirim"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -579,23 +580,6 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
         <span class="recdot"></span><span id="recTime">0:00</span><span class="rectxt">Merekam suara...</span>
         <button class="rbtn" id="recCancel" type="button">Batal</button>
         <button class="send" id="recSend" type="button" aria-label="Kirim pesan suara"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-      </div>
-    </section>
-
-    <!-- AVATAR -->
-    <section class="screen" id="avEdit">
-      <header class="bar">
-        <button class="icon-btn" id="avBack" aria-label="Kembali"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <h1>Avatar</h1>
-        <button class="tp" id="avTp" type="button"><i></i><span>0</span></button>
-      </header>
-      <div class="scroll">
-        <div class="avp" id="avPrev"></div>
-        <div style="display:flex;gap:10px;margin-bottom:10px"><button class="btn alt sm" id="avRnd" type="button" style="flex:1">Acak</button><button class="btn alt sm" id="avUse" type="button" style="flex:2"></button></div>
-        <div class="avt" id="avTabs"></div>
-        <div class="avc" id="avCols"></div>
-        <div class="avg" id="avGrid"></div>
-        <button class="btn" id="avSave" type="button" style="width:100%;margin-top:14px">Simpan avatar</button>
       </div>
     </section>
 
@@ -623,14 +607,20 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
           <button class="btn" id="profSave" type="button">Simpan profil</button>
         </div>
 
+        <div class="gt">Aktivitas</div>
+        <div class="pcard pstat" id="setStats"></div>
+
         <div class="gt">Tampilan</div>
         <div class="pcard">
           <div class="lbl">Tema</div>
-          <div class="tswitch" id="tsw">
-            <i class="tthumb"></i>
-            <button id="thDark" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Gelap</span></button>
-            <button id="thLight" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Terang</span></button>
-          </div>
+          <div class="sgm" id="thSeg"><button type="button" data-t="dark">Gelap</button><button type="button" data-t="light">Terang</button><button type="button" data-t="auto">Otomatis</button></div>
+          <div class="hr"></div>
+          <div class="lbl">Warna aksen</div>
+          <div class="accrow" id="accRow"></div>
+          <div class="hr"></div>
+          <div class="lbl">Ukuran teks chat</div>
+          <div class="fsr"><span style="font-size:13px;color:var(--sub)">A</span><input type="range" id="fsRange" min="90" max="125" step="5"><span style="font-size:21px">A</span></div>
+          <div class="fsp" id="fsPrev">Besok jadi ke kampus?</div>
           <div class="hr"></div>
           <div class="lbl">Wallpaper chat</div>
           <div class="walls" id="walls"></div>
@@ -639,12 +629,27 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
             <button class="btn alt sm" id="wallReset" type="button">Reset</button>
           </div>
           <input type="file" id="wallFile" accept="image/*" hidden>
-          <p class="note">Tema dan wallpaper tersimpan di perangkat ini saja.</p>
+          <p class="note">Pengaturan tampilan tersimpan di perangkat ini saja.</p>
         </div>
 
-        <div class="gt">Akun</div>
+        <div class="gt">Notifikasi</div>
         <div class="pcard">
-          <button class="btn danger" id="btnLogout" type="button">Keluar dari akun</button>
+          <div class="trow"><div><b>Notifikasi pesan</b><span>Pemberitahuan chat dan undangan api</span></div><button class="tgl" id="tgNotif" type="button" role="switch" aria-checked="true"><i></i></button></div>
+          <div class="trow"><div><b>Pengingat runtunan api</b><span>Ingatkan saat api hampir padam</span></div><button class="tgl" id="tgFire" type="button" role="switch" aria-checked="true"><i></i></button></div>
+          <div class="trow" id="fireHrRow"><div><b>Jam pengingat</b><span>Diingatkan setelah jam ini</span></div><select class="field" id="fireHr" style="width:auto"><option value="18">18.00</option><option value="19">19.00</option><option value="20">20.00</option><option value="21">21.00</option><option value="22">22.00</option></select></div>
+          <p class="note">Pengingat berjalan saat Talvo terbuka atau di latar belakang. Pengingat saat aplikasi tertutup butuh versi APK.</p>
+        </div>
+
+        <div class="gt">Keamanan</div>
+        <div class="pcard">
+          <div class="trow"><div><b>Kunci aplikasi</b><span>Minta PIN 4 angka saat Talvo dibuka</span></div><button class="tgl" id="tgPin" type="button" role="switch" aria-checked="false"><i></i></button></div>
+          <button class="btn alt sm" id="pinChange" type="button" style="display:none">Ubah PIN</button>
+        </div>
+
+        <div class="gt">Data</div>
+        <div class="pcard">
+          <button class="btn alt" id="clearCache" type="button" style="width:100%">Bersihkan cache</button>
+          <p class="note">Menghapus file sementara saja. Chat dan akunmu tidak ikut terhapus.</p>
         </div>
 
         <div class="gt">Bantuan</div>
@@ -654,14 +659,20 @@ html.theming :where(body,#app,header,section,div,button,input,textarea,span,nav,
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--sub)"><path d="M9 5l7 7-7 7"/></svg>
         </button>
         <button class="btn alt" id="devBtn" type="button" style="display:none;margin-top:12px;width:100%">Kotak saran masuk (developer)</button>
+
+        <div class="gt">Akun</div>
+        <div class="pcard">
+          <button class="btn danger" id="btnLogout" type="button">Keluar dari akun</button>
+          <p class="note" style="text-align:center">Talvo</p>
+        </div>
       </div>
     </section>
   </div>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="skg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><radialGradient id="avL" cx=".3" cy=".25" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="avD" cx=".35" cy=".3" r=".9"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient><filter id="avB" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.7"/></filter></defs></svg>
+  <div id="lock"><div id="lkT">Masukkan PIN</div><div id="lkE"></div><div id="lkD"></div><div id="lkK"></div><button id="lkX" type="button">Batal</button></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="skg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ffd23f"/></linearGradient></defs></svg>
   <div class="skov" id="skSheet"><div class="skcard" id="skCard"></div></div>
-  <div class="skov" id="gcSheet"><div class="skcard" id="gcCard"></div></div>
-  <div id="skCele"><div class="skc-in"><div class="skc-av" id="skCeleAv"></div><div class="skc-fl" id="skCeleFl"></div><div class="skc-n" id="skCeleN">0</div><div class="skc-t" id="skCeleT"></div><div class="skc-s" id="skCeleS"></div><div class="skc-e" id="skCeleE"></div></div></div>
+  <div id="skCele"><div class="skc-in"><div class="skc-fl" id="skCeleFl"></div><div class="skc-n" id="skCeleN">0</div><div class="skc-t" id="skCeleT"></div><div class="skc-s" id="skCeleS"></div><div class="skc-e" id="skCeleE"></div></div></div>
   <div id="modal">
     <div class="card">
       <h3>Tambah kontak</h3>
@@ -786,7 +797,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
-  collection, doc, getDoc, setDoc, writeBatch, query, where, orderBy, limitToLast, onSnapshot, serverTimestamp, getDocs, limit, deleteDoc, updateDoc, deleteField, increment, arrayUnion }
+  collection, doc, getDoc, setDoc, writeBatch, query, where, orderBy, limitToLast, onSnapshot, serverTimestamp, getDocs, limit, deleteDoc, updateDoc, deleteField }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const $ = s => document.querySelector(s);
@@ -821,26 +832,90 @@ const ICON = "data:image/svg+xml," + encodeURIComponent(ICON_SVG);
 try { document.querySelector("link[rel=icon]").href = ICON; } catch {}
 document.querySelectorAll(".js-icon").forEach(i => { i.src = ICON; });
 
-/* ---------- Tema gelap / terang ---------- */
+/* ---------- Tema, aksen, ukuran teks, notifikasi, kunci aplikasi ---------- */
+const lsg = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const ACCS = { amber: ["#e6b567", "#b8791a", "#1a1408"], biru: ["#4f8cf0", "#2563eb", "#fff"], hijau: ["#3fae8f", "#0f8f78", "#fff"], ungu: ["#9b7cf0", "#6d4fd6", "#fff"], merah: ["#e0705a", "#d6452f", "#fff"], pink: ["#e0629c", "#c8337a", "#fff"] };
 let themeInit = false, themeTimer;
-function applyTheme(t){
-  if (t !== "light") t = "dark";
-  const root = document.documentElement;
-  if (themeInit){
-    root.classList.add("theming"); clearTimeout(themeTimer);
-    themeTimer = setTimeout(() => root.classList.remove("theming"), 450);
-  }
-  themeInit = true;
-  root.setAttribute("data-theme", t);
-  lsSet("chatku_theme", t);
-  const m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute("content", t === "light" ? "#ffffff" : "#14181d");
-  $("#thDark").classList.toggle("on", t === "dark");
-  $("#thLight").classList.toggle("on", t === "light");
+function applyAccent(k, save){
+  if (!ACCS[k]) k = "amber";
+  const a = ACCS[k], light = document.documentElement.getAttribute("data-theme") === "light", c = light ? a[1] : a[0], st = document.documentElement.style;
+  st.setProperty("--acc", c); st.setProperty("--accg", c); st.setProperty("--accsoft", c + (light ? "1f" : "33")); st.setProperty("--onacc", a[2]);
+  if (save) lsSet("talvo_accent", k);
+  document.querySelectorAll("#accRow button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
 }
-$("#thDark").onclick = () => applyTheme("dark");
-$("#thLight").onclick = () => applyTheme("light");
-applyTheme(document.documentElement.getAttribute("data-theme"));
+function applyTheme(mode){
+  if (mode !== "light" && mode !== "auto") mode = "dark";
+  const eff = mode === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : mode, root = document.documentElement;
+  if (themeInit){ root.classList.add("theming"); clearTimeout(themeTimer); themeTimer = setTimeout(() => root.classList.remove("theming"), 450); }
+  themeInit = true;
+  root.setAttribute("data-theme", eff);
+  lsSet("chatku_theme", mode);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", eff === "light" ? "#ffffff" : "#14181d");
+  document.querySelectorAll("#thSeg button").forEach(b => b.classList.toggle("on", b.dataset.t === mode));
+  applyAccent(lsg("talvo_accent") || "amber");
+}
+document.querySelectorAll("#thSeg button").forEach(b => { b.onclick = () => applyTheme(b.dataset.t); });
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { if (lsg("chatku_theme") === "auto") applyTheme("auto"); });
+Object.keys(ACCS).forEach(k => { const b = document.createElement("button"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", "Aksen " + k); b.style.background = ACCS[k][0]; b.style.color = ACCS[k][0]; b.onclick = () => applyAccent(k, true); $("#accRow").append(b); });
+applyTheme(lsg("chatku_theme") || "dark");
+
+const fsR = $("#fsRange");
+function applyFs(v){ v = Math.min(125, Math.max(90, +v || 100)); document.documentElement.style.setProperty("--fs", v / 100); fsR.value = v; $("#fsPrev").style.fontSize = (15 * v / 100) + "px"; }
+fsR.oninput = () => { applyFs(fsR.value); lsSet("talvo_fs", fsR.value); };
+applyFs(lsg("talvo_fs") || 100);
+
+const setTg = (b, on) => { b.classList.toggle("on", on); b.setAttribute("aria-checked", on ? "true" : "false"); };
+const tgN = $("#tgNotif"), tgF = $("#tgFire"), fhr = $("#fireHr");
+setTg(tgN, lsg("talvo_notif") !== "0"); setTg(tgF, lsg("talvo_fire") !== "0"); fhr.value = lsg("talvo_firehr") || "20";
+$("#fireHrRow").style.display = tgF.classList.contains("on") ? "" : "none";
+tgN.onclick = () => { const on = lsg("talvo_notif") === "0"; lsSet("talvo_notif", on ? "1" : "0"); setTg(tgN, on); if (on && "Notification" in window && Notification.permission === "default") Notification.requestPermission(); };
+tgF.onclick = () => { const on = lsg("talvo_fire") === "0"; lsSet("talvo_fire", on ? "1" : "0"); setTg(tgF, on); $("#fireHrRow").style.display = on ? "" : "none"; };
+fhr.onchange = () => lsSet("talvo_firehr", fhr.value);
+$("#clearCache").onclick = async () => { try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch {} toast("Cache dibersihkan. Memuat ulang..."); setTimeout(() => location.reload(), 900); };
+
+const sha = async v => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("talvo:" + v)))].map(b => b.toString(16).padStart(2, "0")).join("");
+function pinRead(title, sub, cancelable){
+  return new Promise(res => {
+    const L = $("#lock"), d = $("#lkD"), k = $("#lkK"); let v = "";
+    $("#lkT").textContent = title; $("#lkE").textContent = sub || ""; L.classList.add("show"); $("#lkX").style.display = cancelable ? "" : "none";
+    const paint = () => { d.textContent = ""; for (let i = 0; i < 4; i++){ const x = document.createElement("i"); if (i < v.length) x.className = "on"; d.append(x); } };
+    k.textContent = "";
+    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "<"].forEach(n => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = n === "<" ? "Hapus" : n; if (n === "<") b.style.fontSize = "14px"; if (!n) b.style.visibility = "hidden";
+      b.onclick = () => { if (n === "<") v = v.slice(0, -1); else if (v.length < 4) v += n; paint(); if (v.length === 4) setTimeout(() => res(v), 100); };
+      k.append(b);
+    });
+    $("#lkX").onclick = () => res(null);
+    paint();
+  });
+}
+const pinHide = () => $("#lock").classList.remove("show");
+async function pinUnlock(){
+  const h = lsg("talvo_pin"); if (!h) return;
+  let msg = "";
+  for (;;){ const p = await pinRead("Masukkan PIN", msg, false); if (p && await sha(p) === h){ pinHide(); return; } msg = "PIN salah. Coba lagi."; }
+}
+async function pinSet(){
+  const a = await pinRead("PIN baru", "Pilih 4 angka", true); if (a === null){ pinHide(); return false; }
+  const b = await pinRead("Ulangi PIN", "", true); pinHide();
+  if (b === null) return false;
+  if (a !== b){ toast("PIN tidak sama."); return false; }
+  lsSet("talvo_pin", await sha(a)); return true;
+}
+async function pinCheck(){ const h = lsg("talvo_pin"), p = await pinRead("Masukkan PIN", "", true); pinHide(); return !!p && await sha(p) === h; }
+const tgP = $("#tgPin");
+function syncPin(){ const on = !!lsg("talvo_pin"); setTg(tgP, on); $("#pinChange").style.display = on ? "" : "none"; }
+tgP.onclick = async () => {
+  if (lsg("talvo_pin")){ if (await pinCheck()){ try { localStorage.removeItem("talvo_pin"); } catch {} toast("Kunci aplikasi dimatikan."); } else toast("PIN salah."); }
+  else if (await pinSet()) toast("Kunci aplikasi aktif.");
+  syncPin();
+};
+$("#pinChange").onclick = async () => { if (await pinCheck()){ if (await pinSet()) toast("PIN diubah."); } else toast("PIN salah."); };
+syncPin();
+let hidAt = 0;
+document.addEventListener("visibilitychange", () => { if (document.hidden) hidAt = Date.now(); else if (lsg("talvo_pin") && hidAt && Date.now() - hidAt > 30000 && !$("#lock").classList.contains("show")) pinUnlock(); });
+pinUnlock();
 
 /* ---------- Tombol mata (lihat sandi) ---------- */
 function setEye(show){
@@ -1134,13 +1209,13 @@ function boot(cfg){
     node.textContent = "";
   }
   function avatar(node, u){
-    const p = profiles.get(u) || {};
-    if (p.photo && p.useAv !== true) paintPhoto(node, p.photo); else paintAv(node, avOf(u));
+    const p = profiles.get(u);
+    if (p && p.photo) paintPhoto(node, p.photo); else paintInitial(node, u, dispName(u));
   }
   function updateMeLabel(){
     if (!me) return;
     const n = dispName(me);
-    $("#meName").textContent = n !== me ? n + " · @" + me : "@" + me;
+    $("#meName").dataset.n = n; hdrUpdate();
   }
   function watchProfile(name){
     if (profUnsubs.has(name)) return;
@@ -1160,12 +1235,13 @@ function boot(cfg){
       updateMeLabel();
       if ($("#settings").classList.contains("active") && draftPhoto === undefined) paintSetAvatar();
     }
-    renderList(); renderStories(); avRefresh();
+    renderList(); renderStories();
     if (currentOther === name) fillChatHeader();
   }
 
   /* ----- notifikasi ----- */
   async function notify(title, body){
+    if (lsg("talvo_notif") === "0") return;
     if (!document.hidden){ toast(title + ": " + body); return; }
     try {
       if ("Notification" in window && Notification.permission === "granted"){
@@ -1243,7 +1319,7 @@ function boot(cfg){
       me = null; ensuring = null; chats = []; currentOther = null; draftPhoto = undefined;
       if (unsubChats){ unsubChats(); unsubChats = null; }
       if (unsubMsgs){ unsubMsgs(); unsubMsgs = null; }
-      clearProfiles(); clearStories(); closeStory(true); closeCreator(true); setTab("chats");
+      clearProfiles(); clearStories(); closeStory(true); closeCreator(true); setTab("home");
       $("#fPass").value = ""; setEye(false);
       showScreen("auth");
     }
@@ -1260,7 +1336,6 @@ function boot(cfg){
       chats = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }));
       snap.docChanges().forEach(skWatch);
       chats.forEach(skSync);
-      avBest();
       watchStories(me);
       chats.forEach(c => { const o = c.members.find(m => m !== me); if (o){ watchProfile(o); watchStories(o); } });
       renderList();
@@ -1272,7 +1347,7 @@ function boot(cfg){
         lastSeenAt.set(cid, la); goneSeen.set(cid, gone);
         if (ch.type !== "modified") return;
         const viewing = currentOther && chatId(me, currentOther) === cid && !document.hidden;
-        if (!viewing && c.lastFrom && c.lastFrom !== me && la && la !== wasLa) notify(dispName(c.lastFrom), plainMsg(c.lastMessage) || "Pesan baru");
+        if (!viewing && c.lastFrom && c.lastFrom !== me && la && la !== wasLa) notify(dispName(c.lastFrom), c.lastMessage || "Pesan baru");
         if (gone && !wasGone && other) notify(dispName(other), "Menghapus atau memblokir kontakmu");
       });
       if (currentOther && currentOther !== AI_ID){
@@ -1298,6 +1373,7 @@ function boot(cfg){
 
   function renderList(){
     if (!me) return;
+    renderHome();
     const box = $("#chatList"); box.textContent = "";
     box.append(aiListItem());
     box.append(el("div", "sect", "Obrolan"));
@@ -1322,7 +1398,7 @@ function boot(cfg){
         else if (sst === "in"){ nmEl.append(el("span", "sk-mini inv", "Undangan api")); } }
       mid.append(nmEl);
       const removedMe = !!(c.gone && c.gone[other]);
-      mid.append(el("div", "prev" + (removedMe ? " warn" : ""), removedMe ? "Menghapus atau memblokir kontakmu" : (c.lastMessage ? (c.lastFrom === me ? "Kamu: " : "") + plainMsg(c.lastMessage) : "Belum ada pesan")));
+      mid.append(el("div", "prev" + (removedMe ? " warn" : ""), removedMe ? "Menghapus atau memblokir kontakmu" : (c.lastMessage ? (c.lastFrom === me ? "Kamu: " : "") + c.lastMessage : "Belum ada pesan")));
       const right = el("div", "right");
       right.append(el("span", "", last ? listTime(last) : ""));
       if (unread) right.append(el("span", "dot"));
@@ -1336,7 +1412,7 @@ function boot(cfg){
   const modal = $("#modal");
   function openModal(){ $("#addUser").value = ""; $("#addErr").textContent = ""; modal.classList.add("show"); setTimeout(() => $("#addUser").focus(), 50); }
   function closeModal(){ modal.classList.remove("show"); }
-  $("#fabAdd").onclick = openModal;
+  $("#dockAdd").onclick = openModal;
   $("#addCancel").onclick = closeModal;
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
   $("#addUser").addEventListener("keydown", e => { if (e.key === "Enter") $("#addOk").click(); });
@@ -1418,261 +1494,13 @@ function boot(cfg){
   $("#wallReset").onclick = () => { saveWall({ type: "preset", value: "default" }); applyWall(); renderWalls(); };
   applyWall();
 
-  /* ----- avatar, Talpoint, gacha, stiker ----- */
-  const AV_SK = ["#ffdbb4", "#f1c27d", "#e0ac69", "#c68642", "#8d5524", "#fbe3d6"];
-  const AV_HC = ["#1f1a17", "#5b3a29", "#b5651d", "#e6c15a", "#c0c0c8", "#d94b6b", "#3b82f6", "#8b5cf6"];
-  const AV_CL = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#3b82f6", "#8b5cf6", "#ec4899", "#f5f5f5", "#334155"];
-  const AV_BG = ["#1e293b", "#7c3aed", "#0ea5e9", "#16a34a", "#f59e0b", "#e11d48", "#64748b", "#f472b6"];
-  // syarat: 0 = gratis, "u10".."u100" = terbuka lewat runtunan api, B/R/E/L = dari kotak misteri (gacha)
-  const AVC = {
-    hs: ["Rambut", [["Botak", 0], ["Pendek", 0], ["Panjang", 0], ["Jabrik", 0], ["Cepol", 0], ["Keriting", 0], ["Rambut Api", "u80"]]],
-    ey: ["Mata", [["Bulat", 0], ["Senyum", 0], ["Berkilau", 0], ["Ngantuk", 0], ["Bintang", "B"]]],
-    mo: ["Mulut", [["Senyum", 0], ["Lebar", 0], ["O", 0], ["Datar", 0], ["Kucing", "B"]]],
-    tp: ["Baju", [["Kaos", 0], ["Hoodie", 0], ["Kemeja", 0], ["Garis", 0], ["Jaket", "u40"], ["Jubah Bintang", "R"]]],
-    bt: ["Celana", [["Panjang", 0], ["Pendek", 0], ["Rok", 0], ["Overall", "u70"]]],
-    ht: ["Topi", [["Tanpa topi", 0], ["Beanie", "u10"], ["Baseball", "B"], ["Topi Tinggi", "B"], ["Mahkota", "u50"], ["Koboi", "R"], ["Penyihir", "E"]]],
-    gl: ["Kacamata", [["Tanpa", 0], ["Bulat", 0], ["Kotak", 0], ["Hitam", "u20"], ["Bintang", "u90"], ["Hati", "B"]]],
-    ac: ["Aksesoris", [["Tanpa", 0], ["Pita", "B"], ["Bunga", "B"], ["Telinga Kucing", "u30"], ["Headphone", "u60"], ["Tanduk", "R"], ["Halo Emas", "L"], ["Sayap", "L"]]],
-    ex: ["Pipi", [["Polos", 0], ["Merona", 0], ["Bintik", 0], ["Bintang", "E"]]]
-  };
-  const AV_TABS = [["sk", "Kulit"], ["hs", "Rambut"], ["ey", "Mata"], ["mo", "Mulut"], ["tp", "Baju"], ["bt", "Celana"], ["ht", "Topi"], ["gl", "Kacamata"], ["ac", "Aksesoris"], ["ex", "Pipi"], ["bg", "Latar"]];
-  const AV_COL = { sk: ["sk", AV_SK], hs: ["hc", AV_HC], tp: ["tc", AV_CL], bt: ["bc", AV_CL], bg: ["bg", AV_BG] };
-  const GR = { B: ["Biasa", "#94a3b8"], R: ["Langka", "#3b82f6"], E: ["Epik", "#a855f7"], L: ["Legendaris", "#f59e0b"] };
-  const MS = { chat: ["Kirim chat hari ini", 3], story: ["Upload 1 story", 4], fb: ["Kirim feedback atau laporan bug", 6], f3: ["Chat dengan 3 teman berbeda", 5] };
-  const AV_POSES = [undefined, "happy", "love", "sad", "angry", "shock", "sleep"];
-  const STK = [["happy", "Senang"], ["love", "Cinta"], ["sad", "Sedih"], ["angry", "Marah"], ["shock", "Kaget"], ["sleep", "Tidur"]];
-  const stkRe = /^::av:(happy|love|sad|angry|shock|sleep)::$/;
-  const plainMsg = t => stkRe.test(t || "") ? "Stiker" : t;
-  const myP = () => profiles.get(me) || {};
-  const myTp = () => myP().tp || 0;
-  const avOwn = (r, id) => !r || (r[0] === "u" ? Math.min(100, myP().best || 0) >= +r.slice(1) : (myP().inv || []).includes(id));
-  function avDefault(u){
-    let h = 7; for (const c of u) h = (h * 131 + c.charCodeAt(0)) >>> 0;
-    const r = n => { h = (h * 1103515245 + 12345) >>> 0; return (h >> 8) % n; };
-    return { sk: r(6), hs: 1 + r(5), hc: r(8), ey: r(3), mo: r(2), tp: r(4), tc: r(10), bt: r(3), bc: r(10), ht: 0, gl: 0, ac: 0, ex: r(2), bg: r(8), au: 0 };
-  }
-  const avOf = u => (profiles.get(u) || {}).av || avDefault(u);
-
-  function avSvg(c, o){
-    o = o || {};
-    const pose = o.pose, hq = !!(o.full || o.hq);
-    const S = AV_SK[c.sk] || AV_SK[0], H = AV_HC[c.hc] || AV_HC[0], T = AV_CL[c.tc] || AV_CL[0], B = AV_CL[c.bc] || AV_CL[9];
-    const INK = "#2b2230";
-    const OV = q => q.replace(/fill="[^"]*"/g, 'fill="url(#avD)"') + q.replace(/fill="[^"]*"/g, 'fill="url(#avL)"');
-    const bl = (x, y, rx, ry, col, op) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + col + '" opacity="' + op + '"' + (hq ? ' filter="url(#avB)"' : "") + "/>";
-    const P = (q, h) => q + OV(q) + (hq && h ? bl(h[0], h[1], h[2], h[3], "#fff", ".55") : "");
-    const star = (x, y, k, f) => '<path transform="translate(' + x + " " + y + ") scale(" + k + ')" fill="' + f + '" d="M0-3l.9 2 2.1.3-1.6 1.5.4 2.2L0 1.9l-1.9 1.1.4-2.2L-1.1-.7l2.2-.3z"/>';
-    const heart = (x, y, k, f) => '<path transform="translate(' + x + " " + y + ") scale(" + k + ')" fill="' + f + '" d="M0 3C-6-1-6-6-2.5-6 -1-6 0-5 0-3.5 0-5 1-6 2.5-6 6-6 6-1 0 3z"/>';
-    const line = (d, w, col) => '<path d="' + d + '" stroke="' + (col || INK) + '" stroke-width="' + (w || 2.2) + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-    let x = '<rect width="100" height="140" fill="' + AV_BG[c.bg] + '"/>';
-    if (c.au) x += '<circle cx="50" cy="62" r="50" fill="url(#skg)" opacity=".4"/><path d="M50 2c4 10 14 14 12 26 8-4 14-12 12-20 12 10 16 30 4 44H22C10 38 16 18 28 8c-2 8 2 14 8 18 0-10 8-16 14-24z" fill="url(#skg)" opacity=".5"/>';
-    x += bl(50, 131, 27, 4.2, "#000", ".32");
-    if (c.ac === 7) x += '<ellipse cx="17" cy="82" rx="14" ry="24" fill="#f4f4f8" transform="rotate(-22 17 82)"/><ellipse cx="83" cy="82" rx="14" ry="24" fill="#f4f4f8" transform="rotate(22 83 82)"/>';
-    if (c.hs === 2) x += P('<rect x="18" y="22" width="64" height="66" rx="28" fill="' + H + '"/>');
-    // celana dan sepatu
-    const leg = (lx, h, col) => '<rect x="' + lx + '" y="100" width="12" height="' + h + '" rx="6" fill="' + col + '"/>';
-    if (c.bt === 1) x += P(leg(37, 28, S)) + P(leg(51, 28, S)) + P(leg(37, 14, B)) + P(leg(51, 14, B));
-    else if (c.bt === 2) x += P(leg(37, 28, S)) + P(leg(51, 28, S)) + P('<path d="M32 100h36l9 19H23z" fill="' + B + '"/>');
-    else x += P(leg(37, 28, B)) + P(leg(51, 28, B));
-    x += P('<ellipse cx="43" cy="129" rx="9" ry="4.6" fill="#2a2a33"/><ellipse cx="57" cy="129" rx="9" ry="4.6" fill="#2a2a33"/>');
-    // lengan
-    const AR = c.tp === 4 ? T : S;
-    x += '<g transform="rotate(8 29 78)">' + P('<rect x="23" y="76" width="11" height="27" rx="5.5" fill="' + AR + '"/>') + '</g><g transform="rotate(-8 71 78)">' + P('<rect x="66" y="76" width="11" height="27" rx="5.5" fill="' + AR + '"/>') + "</g>";
-    if (c.tp === 4) x += '<circle cx="25" cy="104" r="5" fill="' + S + '"/><circle cx="75" cy="104" r="5" fill="' + S + '"/>';
-    // badan
-    const TC = c.tp === 5 ? "#1e1b4b" : T;
-    x += P('<path d="M33 74q17-7 34 0l4 33q-21 6-42 0z" fill="' + TC + '"/>', [42, 84, 6, 9]);
-    if (c.tp !== 4) x += P('<circle cx="29" cy="80" r="7" fill="' + TC + '"/><circle cx="71" cy="80" r="7" fill="' + TC + '"/>');
-    if (c.tp === 1) x += line("M38 74q12 9 24 0", 4.5, "rgba(0,0,0,.28)") + '<rect x="40" y="92" width="20" height="10" rx="5" fill="rgba(0,0,0,.2)"/>';
-    if (c.tp === 2) x += '<path d="M41 73l9 11 9-11z" fill="#fff"/><circle cx="50" cy="90" r="1.5" fill="#fff"/><circle cx="50" cy="98" r="1.5" fill="#fff"/>';
-    if (c.tp === 3) x += line("M32 86h36M31.5 96h37", 3.2, "rgba(255,255,255,.75)");
-    if (c.tp === 4) x += line("M50 74v33", 2.2, "#fff") + '<path d="M30 107l3-33 7 1-3 32zM70 107l-3-33-7 1 3 32z" fill="rgba(0,0,0,.2)"/>';
-    if (c.tp === 5) x += star(42, 88, 1.5, "#fde047") + star(58, 98, 1.3, "#fde047") + star(50, 80, 1.1, "#fde047");
-    if (c.bt === 3) x += line("M39 76v14M61 76v14", 4.5, B) + P('<rect x="37" y="90" width="26" height="17" rx="4" fill="' + B + '"/>');
-    // kepala (sedikit miring, berbeda tiap avatar agar tidak kaku)
-    const tilt = ((c.hc || 0) * 3 + (c.sk || 0) * 2 + (c.tc || 0)) % 7 - 3;
-    x += '<g transform="rotate(' + (tilt * 1.2) + ' 50 76)">';
-    x += bl(50, 74, 18, 4, "#000", ".28");
-    x += P('<circle cx="21" cy="50" r="5.5" fill="' + S + '"/><circle cx="79" cy="50" r="5.5" fill="' + S + '"/>');
-    x += P('<ellipse cx="50" cy="46" rx="30" ry="27" fill="' + S + '"/>', [38, 33, 10, 5.5]);
-    if (c.ex === 1) x += bl(32, 59, 5.5, 3.6, "#ff6f8a", ".5");
-    if (c.ex === 1) x += bl(68, 59, 5.5, 3.6, "#ff6f8a", ".5");
-    if (c.ex === 2) [[31, 57], [35, 60], [29, 61], [69, 57], [65, 60], [71, 61]].forEach(q => { x += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="1" fill="#a0522d"/>'; });
-    if (c.ex === 3) x += star(32, 59, 2, "#f472b6") + star(68, 59, 2, "#f472b6");
-    const E = pose === "sleep" ? 3 : pose === "happy" ? 1 : pose === "love" ? -1 : pose === "shock" ? 5 : c.ey;
-    const eye = ex => E === 1 ? line("M" + (ex - 4.5) + " 51q4.5-6.5 9 0", 2.4)
-      : E === 2 ? '<ellipse cx="' + ex + '" cy="49" rx="3.7" ry="4.6" fill="' + INK + '"/><circle cx="' + (ex + 1.2) + '" cy="47.4" r="1.3" fill="#fff"/><circle cx="' + (ex - 1.2) + '" cy="51" r=".7" fill="#fff"/>'
-      : E === 3 ? line("M" + (ex - 4) + " 50h8", 2.4)
-      : E === 4 ? star(ex, 49, 2.3, "#f59e0b")
-      : E === 5 ? '<circle cx="' + ex + '" cy="49" r="5" fill="#fff" stroke="' + INK + '" stroke-width="1.6"/><circle cx="' + ex + '" cy="49" r="1.8" fill="' + INK + '"/>'
-      : E === -1 ? heart(ex, 49, 1.25, "#ef4444")
-      : '<ellipse cx="' + ex + '" cy="49" rx="2.7" ry="3.5" fill="' + INK + '"/><circle cx="' + (ex + .9) + '" cy="47.6" r=".9" fill="#fff"/>';
-    x += eye(39) + eye(61);
-    if (pose === "angry") x += line("M32 42l11 4M68 42l-11 4", 2.6);
-    if (pose === "sad") x += '<path d="M35 55q-2.5 5 0 6.5q2.5-1.5 0-6.5z" fill="#60a5fa"/>';
-    if (pose === "sleep") x += line("M74 22h9l-9 10h9", 2.2, "#fff");
-    const Mo = { happy: 1, sad: 5, angry: 3, shock: 2, love: 0, sleep: 6 }[pose], MC = "#7a2e2e", mm = Mo == null ? c.mo : Mo;
-    x += mm === 1 ? '<path d="M43 58h14q-1 9-7 9t-7-9z" fill="' + MC + '"/><path d="M46 63q4 3 8 0" fill="#e86a7a"/>'
-      : mm === 2 ? '<ellipse cx="50" cy="61" rx="3.4" ry="4.2" fill="' + MC + '"/>'
-      : mm === 3 ? line("M45 61h10", 2.4, MC)
-      : mm === 4 ? line("M43 58q3.5 5 7 0q3.5 5 7 0", 2.2, MC)
-      : mm === 5 ? line("M44 63q6-6 12 0", 2.4, MC)
-      : mm === 6 ? '<ellipse cx="50" cy="61" rx="2.2" ry="2.7" fill="' + MC + '"/>'
-      : line("M44 59q6 6 12 0", 2.4, MC);
-    // rambut
-    const cap = P('<path d="M20 50C17 24 33 12 50 12s33 12 30 38c-3-10-8-17-14-21-8 4-22 6-32 0-5 4-11 11-14 21z" fill="' + H + '"/>', [38, 22, 11, 4.5]);
-    if (c.hs === 1 || c.hs === 2) x += cap;
-    if (c.hs === 3) x += P('<path d="M20 50V26l10 8 4-15 10 10 6-16 6 16 10-10 4 15 10-8v24c-3-10-8-17-14-21-8 4-22 6-32 0-5 4-11 11-14 21z" fill="' + H + '"/>', [36, 26, 9, 4]);
-    if (c.hs === 4) x += P('<circle cx="50" cy="9" r="10" fill="' + H + '"/>', [46, 6, 4, 3]) + cap;
-    if (c.hs === 5){ [[24, 34], [34, 21], [50, 15], [66, 21], [76, 34], [21, 52], [79, 52]].forEach(q => { x += P('<circle cx="' + q[0] + '" cy="' + q[1] + '" r="11" fill="' + H + '"/>', [q[0] - 3, q[1] - 4, 4, 3]); }); x += cap; }
-    if (c.hs === 6) x += '<path d="M20 50C17 34 28 26 25 8c9 7 10 14 14 12 3-8 0-13 6-19 3 10 12 12 14 22 4-4 5-8 4-13 10 8 14 22 17 41-3-10-8-17-14-21-8 4-22 6-32 0-5 4-11 11-14 21z" fill="url(#skg)"/>';
-    // kacamata
-    if (c.gl === 1) x += '<circle cx="39" cy="49" r="8" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="2"/><circle cx="61" cy="49" r="8" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="2"/>' + line("M47 49h6", 2);
-    if (c.gl === 2) x += '<rect x="30" y="42" width="17" height="14" rx="3" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="2"/><rect x="53" y="42" width="17" height="14" rx="3" fill="rgba(255,255,255,.12)" stroke="' + INK + '" stroke-width="2"/>' + line("M47 47h6", 2);
-    if (c.gl === 3) x += P('<rect x="29" y="43" width="19" height="13" rx="5" fill="#15151c"/><rect x="52" y="43" width="19" height="13" rx="5" fill="#15151c"/>') + line("M48 47h4", 2.4, "#15151c") + line("M33 46l5-1", 1.6, "#8a8a99");
-    if (c.gl === 4) x += star(39, 49, 3.5, "#fbbf24") + star(61, 49, 3.5, "#fbbf24");
-    if (c.gl === 5) x += heart(39, 49, 1.9, "#ec4899") + heart(61, 49, 1.9, "#ec4899");
-    // topi
-    if (c.ht === 1) x += P('<path d="M21 36C21 6 79 6 79 36z" fill="#ef4444"/>', [38, 18, 10, 5]) + P('<rect x="19" y="30" width="62" height="11" rx="5.5" fill="#b91c1c"/>') + P('<circle cx="50" cy="9" r="6.5" fill="#f5f5f5"/>');
-    if (c.ht === 2) x += P('<path d="M22 36C22 9 78 9 78 36z" fill="#3b82f6"/>', [38, 20, 10, 5]) + P('<path d="M60 34h27q-3 9-17 8z" fill="#1d4ed8"/>');
-    if (c.ht === 3) x += P('<rect x="35" y="2" width="30" height="28" rx="3" fill="#18181f"/>', [42, 12, 4, 7]) + P('<rect x="23" y="28" width="54" height="9" rx="4.5" fill="#18181f"/>') + '<rect x="35" y="21" width="30" height="6" fill="#ef4444"/>';
-    if (c.ht === 4) x += P('<path d="M28 36l-3-24 14 10 11-16 11 16 14-10-3 24z" fill="#fbbf24"/>', [40, 24, 8, 4]);
-    if (c.ht === 5) x += P('<ellipse cx="50" cy="35" rx="40" ry="8.5" fill="#92400e"/>') + P('<path d="M31 35C31 11 69 11 69 35z" fill="#b45309"/>', [42, 22, 8, 4]);
-    if (c.ht === 6) x += P('<ellipse cx="50" cy="35" rx="35" ry="7.5" fill="#4c1d95"/>') + P('<path d="M34 35L50 1 66 35z" fill="#6d28d9"/>', [45, 18, 4, 8]) + star(50, 22, 2.3, "#fde047");
-    // aksesoris kepala
-    if (c.ac === 1) x += P('<path d="M68 24l-11-7v14zM68 24l11-7v14z" fill="#ec4899"/><circle cx="68" cy="24" r="4" fill="#be185d"/>');
-    if (c.ac === 2){ [[0, -7], [7, -2], [4, 6], [-4, 6], [-7, -2]].forEach(q => { x += P('<circle cx="' + (70 + q[0]) + '" cy="' + (25 + q[1]) + '" r="5.5" fill="#f9a8d4"/>'); }); x += '<circle cx="70" cy="25" r="4" fill="#fde047"/>'; }
-    if (c.ac === 3) x += P('<path d="M24 34L27 7l18 14zM76 34L73 7 55 21z" fill="' + H + '"/>') + '<path d="M29 28l2-13 9 7zM71 28l-2-13-9 7z" fill="#fda4af"/>';
-    if (c.ac === 4) x += line("M21 50C18 4 82 4 79 50", 5, "#18181f") + P('<rect x="14" y="42" width="11" height="19" rx="5" fill="#ef4444"/><rect x="75" y="42" width="11" height="19" rx="5" fill="#ef4444"/>');
-    if (c.ac === 5) x += P('<path d="M30 28L23 8l15 12zM70 28l7-20-15 12z" fill="#dc2626"/>');
-    if (c.ac === 6) x += '<ellipse cx="50" cy="9" rx="20" ry="5.5" fill="none" stroke="#fbbf24" stroke-width="4"/>';
-    x += "</g>";
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (o.full ? "0 0 100 140" : "5 0 90 90") + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + x + "</svg>";
-  }
-  function paintAv(node, cfg, pose, hq){ node.style.background = AV_BG[cfg.bg] || AV_BG[0]; node.innerHTML = avSvg(cfg, { pose, hq }); }
-
-  // ----- Talpoint, misi harian, runtunan terbaik -----
-  function pSave(data){
-    const u = auth.currentUser; if (!u) return Promise.resolve(false);
-    return setDoc(doc(db, "users", me), Object.assign({ uid: u.uid, username: me }, data), { merge: true }).then(() => true)
-      .catch(() => { toast("Gagal menyimpan. Cek koneksi atau aturan Firestore."); return false; });
-  }
-  function tpGain(n, why){ if (!me || n <= 0) return; pSave({ tp: increment(n) }); toast("+" + n + " Talpoint" + (why ? " \u00B7 " + why : "")); }
-  let msMem = null;   // salinan lokal supaya misi tidak terhitung ganda sebelum data server tiba
-  function msState(){
-    const t = dayKey(), m = (msMem && msMem.d === t) ? msMem : ((myP().ms && myP().ms.d === t) ? myP().ms : { d: t });
-    return { d: t, c: (m.c || []).slice(), f: (m.f || []).slice() };
-  }
-  function msDo(id, who){
-    if (!me) return;
-    const s = msState(), before = s.c.length + s.f.length; let gain = 0;
-    const done = k => { if (!s.c.includes(k)){ s.c.push(k); gain += MS[k][1]; } };
-    if (id === "chat"){ if (who && !s.f.includes(who)) s.f.push(who); done("chat"); if (s.f.length >= 3) done("f3"); } else done(id);
-    if (s.c.length + s.f.length === before) return;
-    msMem = s;
-    pSave(Object.assign({ ms: s }, gain ? { tp: increment(gain) } : {}));
-    if (gain) toast("Misi selesai! +" + gain + " Talpoint");
-  }
-  let avBestSent = 0;
-  function avBest(){
-    if (!me || !profiles.has(me)) return;
-    const m = Math.min(100, Math.max(0, ...chats.map(c => skCount(skOf(c))))), have = Math.max(myP().best || 0, avBestSent);
-    if (m > have){ avBestSent = m; pSave({ best: m }); if (Math.floor(m / 10) > Math.floor(have / 10)) toast("Item avatar baru terbuka! Cek editor avatar."); }
-  }
-
-  // ----- kotak misteri (gacha) -----
-  const gcPool = r => { const o = []; for (const k in AVC) AVC[k][1].forEach((it, i) => { if (it[1] === r) o.push(k + i); }); return o; };
-  function gcRoll(){ const x = Math.random() * 100, r = x < 1 ? "L" : x < 8 ? "E" : x < 30 ? "R" : "B", p = gcPool(r); return p[Math.floor(Math.random() * p.length)]; }
-  const BOX_SVG = '<svg viewBox="0 0 64 64" width="96" height="96"><rect x="8" y="26" width="48" height="30" rx="4" fill="#8b5cf6"/><rect x="6" y="18" width="52" height="12" rx="4" fill="#a78bfa"/><rect x="29" y="18" width="6" height="38" fill="#fbbf24"/><path d="M32 18c-8-10-18-4-10 0zM32 18c8-10 18-4 10 0z" fill="#fbbf24"/></svg>';
-  function gcRender(){
-    const card = $("#gcCard"), tp = myTp(), st = msState(); card.textContent = "";
-    card.append(el("h3", "", tp + " Talpoint"), el("p", "", "Misi harian (reset 00.00 WIB)"));
-    Object.keys(MS).forEach(k => { const r = el("div", "sk-d"), ok = st.c.includes(k); r.append(el("span", "", MS[k][0]), el("span", ok ? "ok" : "no", ok ? "Selesai" : "+" + MS[k][1])); card.append(r); });
-    card.append(el("p", "", "Kotak Misteri"));
-    [[1, 10], [3, 25], [10, 90]].forEach(q => { const b = el("button", "btn" + (tp >= q[1] ? "" : " alt"), q[0] + "x Kotak \u00B7 " + q[1] + " Talpoint"); b.type = "button"; b.onclick = () => gcOpen(q[0], q[1]); card.append(b); });
-    card.append(el("p", "", "Peluang: Biasa 70%, Langka 22%, Epik 7%, Legendaris 1%. Item kembar diganti 3 Talpoint. Talpoint hanya didapat dari aktivitas di Talvo."));
-    const x = el("button", "btn alt", "Tutup"); x.type = "button"; x.onclick = () => $("#gcSheet").classList.remove("show"); card.append(x);
-  }
-  function gcOpen(n, cost){
-    if (myTp() < cost){ toast("Talpoint kurang."); return; }
-    const have = new Set(myP().inv || []), got = []; let back = 0;
-    for (let i = 0; i < n; i++){ const id = gcRoll(), dup = have.has(id); got.push({ id, dup }); if (dup) back += 3; else have.add(id); }
-    const fresh = [...new Set(got.filter(g => !g.dup).map(g => g.id))], data = { tp: increment(back - cost) };
-    if (fresh.length) data.inv = arrayUnion(...fresh);
-    pSave(data);
-    const card = $("#gcCard"); card.textContent = "";
-    const bx = el("div", "gbox"); bx.innerHTML = BOX_SVG; card.append(bx, el("p", "", "Membuka kotak..."));
-    setTimeout(() => {
-      card.textContent = ""; card.append(el("h3", "", "Kamu mendapat"));
-      const g = el("div", "avg");
-      got.forEach(q => { const k = q.id.slice(0, 2), i = +q.id.slice(2), it = AVC[k][1][i], t = el("div", "avo pop"); t.style.borderColor = GR[it[1]][1]; t.innerHTML = avSvg(Object.assign({}, avOf(me), { [k]: i }), {}); t.append(el("em", "", it[0] + (q.dup ? " (kembar)" : ""))); g.append(t); });
-      card.append(g);
-      if (back) card.append(el("p", "", "Item kembar diganti +" + back + " Talpoint"));
-      const ok = el("button", "btn", "Oke"); ok.type = "button"; ok.onclick = gcRender; card.append(ok);
-    }, 1400);
-  }
-  $("#avTp").onclick = () => { gcRender(); $("#gcSheet").classList.add("show"); };
-  $("#gcSheet").addEventListener("click", e => { if (e.target.id === "gcSheet") $("#gcSheet").classList.remove("show"); });
-
-  // ----- editor avatar -----
-  let avD = null, avTab = "sk", avUse = true, avPose = 0;
-  function avRender(){
-    $("#avPrev").innerHTML = avSvg(avD, { full: 1, pose: AV_POSES[avPose] });
-    $("#avTp span").textContent = myTp();
-    const ub = $("#avUse"); ub.textContent = avUse ? "Dipakai sebagai foto profil" : "Pakai sebagai foto profil"; ub.className = "btn sm" + (avUse ? "" : " alt");
-    const tabs = $("#avTabs"); tabs.textContent = "";
-    AV_TABS.forEach(q => { const b = el("button", q[0] === avTab ? "on" : "", q[1]); b.type = "button"; b.onclick = () => { avTab = q[0]; avRender(); }; tabs.append(b); });
-    const cols = $("#avCols"); cols.textContent = "";
-    const cd = AV_COL[avTab];
-    if (cd) cd[1].forEach((col, i) => { const b = el("button", avD[cd[0]] === i ? "on" : ""); b.type = "button"; b.style.background = col; b.onclick = () => { avD[cd[0]] = i; avRender(); }; cols.append(b); });
-    const grid = $("#avGrid"); grid.textContent = "";
-    const tile = (cfg, name, req, id, on, fn) => {
-      const own = avOwn(req, id), t = el("button", "avo" + (on ? " on" : "") + (own ? "" : " lk")); t.type = "button";
-      t.innerHTML = avSvg(cfg, {});
-      t.append(el("em", "", own ? name : (req[0] === "u" ? "Runtunan " + req.slice(1) : "Gacha")));
-      t.onclick = () => { if (own) fn(); else toast(req[0] === "u" ? "Buka dengan runtunan api " + req.slice(1) + " hari." : "Dapatkan lewat Kotak Misteri."); };
-      grid.append(t);
-    };
-    if (AVC[avTab]) AVC[avTab][1].forEach((it, i) => tile(Object.assign({}, avD, { [avTab]: i }), it[0], it[1], avTab + i, avD[avTab] === i, () => { avD[avTab] = i; avRender(); }));
-    if (avTab === "bg") tile(Object.assign({}, avD, { au: 1 }), "Aura Api", "u100", "au", !!avD.au, () => { avD.au = avD.au ? 0 : 1; avRender(); });
-  }
-  function avOpen(){
-    const p = myP(); avD = Object.assign({}, avOf(me)); avTab = "sk"; avPose = 0; avUse = p.useAv === true || !p.photo;
-    if (p.wb !== true){ pSave({ wb: true, tp: increment(30) }); toast("Hadiah awal +30 Talpoint"); }
-    avRender(); showScreen("avEdit"); history.pushState({ s: 2 }, "");
-  }
-  function avRefresh(){
-    if (!me) return;
-    paintAv($("#btnAvIn"), avOf(me));
-    if ($("#avEdit").classList.contains("active")) avRender();
-    if ($("#gcSheet").classList.contains("show") && !$("#gcCard .gbox") && !$("#gcCard .avg")) gcRender();
-  }
-  $("#btnAv").onclick = avOpen;
-  $("#avBack").onclick = () => history.back();
-  $("#avPrev").onclick = () => { avPose = (avPose + 1) % AV_POSES.length; avRender(); };
-  { const pv = $("#avPrev"), tilt = e => { const r = pv.getBoundingClientRect(), dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5; pv.style.transform = "perspective(520px) rotateY(" + (dx * 26).toFixed(1) + "deg) rotateX(" + (-dy * 18).toFixed(1) + "deg)"; }, flat = () => { pv.style.transform = ""; };
-    pv.addEventListener("pointermove", tilt); pv.addEventListener("pointerdown", tilt); pv.addEventListener("pointerleave", flat); pv.addEventListener("pointerup", flat); pv.addEventListener("pointercancel", flat); }
-  $("#avUse").onclick = () => { avUse = !avUse; avRender(); };
-  $("#avRnd").onclick = () => {
-    const r = n => Math.floor(Math.random() * n), c = Object.assign({}, avD);
-    for (const k in AVC){ const ok = []; AVC[k][1].forEach((it, i) => { if (avOwn(it[1], k + i)) ok.push(i); }); c[k] = ok[r(ok.length)]; }
-    c.sk = r(6); c.hc = r(8); c.tc = r(10); c.bc = r(10); c.bg = r(8); avD = c; avRender();
-  };
-  $("#avSave").onclick = () => { toast(navigator.onLine ? "Menyimpan avatar..." : "Offline: avatar akan tersimpan saat online."); pSave({ av: avD, useAv: avUse }).then(ok => { if (ok) toast("Avatar tersimpan."); }); history.back(); };
-
-  // ----- stiker avatar -----
-  $("#stkBtn").onclick = () => {
-    const t = $("#stkTray"); if (!t.classList.toggle("show")) return; t.textContent = "";
-    STK.forEach(q => { const a = el("div", "av"); paintAv(a, avOf(me), q[0]); a.title = q[1]; a.onclick = () => { t.classList.remove("show"); const d = input.value; input.value = "::av:" + q[0] + "::"; send(); input.value = d; autosize(); }; t.append(a); });
-  };
-
   /* ----- pengaturan ----- */
   function paintSetAvatar(){
     const node = $("#setAv");
     const p = profiles.get(me) || {};
     const photo = draftPhoto !== undefined ? draftPhoto : (p.photo || "");
-    if (photo && (draftPhoto !== undefined || p.useAv !== true)) paintPhoto(node, photo);
-    else paintAv(node, avOf(me));
+    if (photo) paintPhoto(node, photo);
+    else paintInitial(node, me, $("#setName").value.trim() || me);
   }
   function fillSettings(){
     { const d = document.getElementById("devBtn"); if (d) d.style.display = me === "salman" ? "" : "none"; }
@@ -1707,7 +1535,6 @@ function boot(cfg){
     const name = $("#setName").value.trim().slice(0, 30);
     const data = { uid: u.uid, username: me, displayName: name };
     if (draftPhoto !== undefined) data.photo = draftPhoto;
-    if (draftPhoto) data.useAv = false;
     const sent = draftPhoto;
     toast(navigator.onLine ? "Menyimpan..." : "Offline: profil akan tersimpan saat online.");
     setDoc(doc(db, "users", me), data, { merge: true })
@@ -1912,7 +1739,7 @@ function boot(cfg){
     if ($("#stView").classList.contains("show")){ closeStory(true); return; }
     if ($("#stCreate").classList.contains("show")){ closeCreator(true); return; }
     if ($("#chat").classList.contains("active")) leaveChat();
-    else if ($("#settings").classList.contains("active") || $("#avEdit").classList.contains("active")){ $("#gcSheet").classList.remove("show"); showScreen("list"); }
+    else if ($("#settings").classList.contains("active")) showScreen("list");
   });
 
   function renderMessages(snap, id){
@@ -1935,7 +1762,6 @@ function boot(cfg){
       const mine = m.from === me; lastMine = mine;
       const row = el("div", "msg " + (mine ? "me" : "them"));
       row.append(buildBody(m, d.id));
-      if (stkRe.test(m.text || "")) row.classList.add("stk");
       if (m.kind === "image" || m.kind === "audio" || m.kind === "file") row.classList.add("has-media");
       const meta = el("span", "meta");
       meta.append(el("span", "mt", fmtTime(ms)));
@@ -1983,7 +1809,7 @@ function boot(cfg){
     }
     return o;
   }
-  function skMerge(id){ const c = chats.find(x => x.id === id); msDo("chat", ((c && c.members) || []).find(m => m !== me)); const t = skTouch(c); return t ? { streak: t } : {}; }
+  function skMerge(id){ const c = chats.find(x => x.id === id); const t = skTouch(c); return t ? { streak: t } : {}; }
 
   // cadangan: kalau dua-duanya sudah chat hari ini tapi hitungan belum naik (misal sempat offline), naikkan sekarang
   const skSyncing = new Set();
@@ -2006,17 +1832,16 @@ function boot(cfg){
     if (ch.type !== "modified" || hadC === undefined || !s || !other) return;
     if (status === "invited" && s.by !== me && hadS !== "invited") notify(dispName(s.by), "Mengajakmu membangun runtunan api \uD83D\uDD25");
     if (status === "active" && hadS === "invited" && s.by === me) toast(dispName(other) + " menerima undangan. Api menyala!");
-    if (status === "active" && cnt > hadC && s.lastDay === dayKey()){ tpGain(Math.min(cnt, 5) + (cnt % 7 === 0 ? 20 : 0), "runtunan api"); skCelebrate(other, hadC, cnt); }
+    if (status === "active" && cnt > hadC && s.lastDay === dayKey()) skCelebrate(other, hadC, cnt);
   }
 
   let skTimer = null;
   function skCelebrate(other, from, to){
     const o = $("#skCele"), n = $("#skCeleN");
     $("#skCeleFl").innerHTML = skFlameSvg(150);
-    { const row = $("#skCeleAv"); row.textContent = ""; [me, other].forEach(u => { const a = el("div", "av"); paintAv(a, avOf(u), "happy", 1); row.append(a); }); }
     n.classList.remove("pop"); n.textContent = String(from);
     $("#skCeleT").textContent = to <= 1 ? "Api menyala!" : "Runtunan api bertambah!";
-    $("#skCeleS").textContent = "Bersama " + dispName(other) + " \u00B7 " + to + " hari berturut-turut" + (to % 10 === 0 && to <= 100 ? " \u00B7 Item avatar baru terbuka!" : "");
+    $("#skCeleS").textContent = "Bersama " + dispName(other) + " \u00B7 " + to + " hari berturut-turut";
     const em = $("#skCeleE"); em.textContent = "";
     for (let i = 0; i < 18; i++){
       const sp = document.createElement("span"), ang = (Math.random() * 160 - 170) * Math.PI / 180, dist = 90 + Math.random() * 150;
@@ -2035,8 +1860,7 @@ function boot(cfg){
 
   function skRefreshHeader(){
     const btn = $("#skBtn"), ban = $("#skBanner");
-    if (!currentOther || currentOther === AI_ID){ btn.style.display = "none"; ban.style.display = "none"; $("#stkBtn").style.display = "none"; $("#stkTray").classList.remove("show"); return; }
-    $("#stkBtn").style.display = "";
+    if (!currentOther || currentOther === AI_ID){ btn.style.display = "none"; ban.style.display = "none"; return; }
     const c = skChat(), st = skStateOf(c), s = skOf(c), t = dayKey();
     const risk = st === "active" && skCount(s) > 0 && s.lastDay === yesterdayKey() && !(((s.days || {})[me] === t) && ((s.days || {})[currentOther] === t));
     btn.style.display = "";
@@ -2097,6 +1921,95 @@ function boot(cfg){
   // ganti hari saat app terbuka: segarkan tampilan
   let skLastDay = dayKey();
   setInterval(() => { const k = dayKey(); if (k === skLastDay) return; skLastDay = k; if (currentOther && currentOther !== AI_ID) skRefreshHeader(); if (me) renderList(); }, 60000);
+
+  /* ----- beranda, header, tab, pengingat ----- */
+  function skRisk(){
+    const t = dayKey();
+    return chats.filter(c => !(c.gone && c.gone[me])).map(c => ({ c, other: c.members.find(m => m !== me) || me, s: skOf(c) }))
+      .filter(r => r.s && r.s.status === "active" && skCount(r.s) > 0 && r.s.lastDay !== t);
+  }
+  function hdrUpdate(){
+    const h = $("#hTitle"), w = $("#meName"), n = w.dataset.n || me || "";
+    if (tab === "home"){ const hr = new Date().getHours(); w.textContent = hr < 11 ? "Selamat pagi" : hr < 15 ? "Selamat siang" : hr < 18 ? "Selamat sore" : "Selamat malam"; h.textContent = n || "Talvo"; }
+    else if (tab === "stories"){ w.textContent = ""; h.textContent = "Story"; }
+    else { w.textContent = me ? "@" + me : ""; h.textContent = "Kontak"; }
+  }
+  function hmSec(title, right){ const d = el("div", "hm-sec"); d.append(el("div", "hm-lb", title), el("span", "hm-r", right || "")); return d; }
+  function renderHome(){
+    if (tab !== "home" || !me) return;
+    const box = $("#homePane"); box.textContent = "";
+    const rows = chats.filter(c => !(c.gone && c.gone[me])).map(c => {
+      const other = c.members.find(m => m !== me) || me, last = tsMs(c.lastAt) || tsMs(c.createdAt) || 0, s = skOf(c);
+      return { c, other, last, n: skCount(s), unread: !!(c.lastFrom && c.lastFrom !== me && last > getRead(c.id)) };
+    });
+    const risk = skRisk(), riskSet = new Set(risk.map(r => r.c.id));
+    // 1. runtunan api
+    const fires = rows.filter(r => r.n > 0).sort((a, b) => b.n - a.n);
+    const hero = el("div", "hm-hero"); hero.onclick = () => setTab("chats");
+    const hh = el("div", "hm-hh"), fl = el("div", "hm-fl"); fl.innerHTML = skFlameSvg(38);
+    const tx = el("div"); tx.append(el("div", "hm-lb", "Runtunan api"));
+    const big = el("div", "sf hm-n");
+    if (fires.length){ big.append(fires[0].n + " hari "); big.append(el("span", "hm-w", "bersama " + dispName(fires[0].other))); } else big.append("Belum ada api");
+    tx.append(big); hh.append(fl, tx); hero.append(hh);
+    if (fires.length){
+      const ch = el("div", "hm-chips");
+      fires.slice(0, 3).forEach(r => {
+        const b = el("div", "hm-ch" + (riskSet.has(r.c.id) ? " risk" : "")), av = el("div", "av"); avatar(av, r.other);
+        const cn = el("div", "hm-cn"); cn.innerHTML = skFlameSvg(13); cn.append(String(r.n));
+        b.append(av, el("div", "", dispName(r.other)), cn); ch.append(b);
+      });
+      hero.append(ch);
+      hero.append(risk.length ? el("div", "hm-warn", "Api " + risk.map(r => dispName(r.other)).join(", ") + " hampir padam. Chat sebelum 00.00 WIB.") : el("div", "hm-ok", "Semua apimu terjaga hari ini."));
+    } else hero.append(el("div", "hm-ok", "Ajak temanmu membangun runtunan dari menu chat mereka. Cukup saling chat sekali sehari."));
+    box.append(hero);
+    // 2. perlu dibalas
+    const need = rows.filter(r => r.unread).sort((a, b) => b.last - a.last);
+    box.append(hmSec("Perlu dibalas", need.length ? need.length + " chat" : ""));
+    if (need.length){
+      const card = el("div", "hm-card");
+      need.slice(0, 2).forEach(r => {
+        const it = el("div", "hm-rp"), av = el("div", "av"); avatar(av, r.other);
+        const m = el("div", "hm-rm"); m.append(el("b", "", dispName(r.other)), el("span", "", r.c.lastMessage || ""));
+        const bt = el("button", "hm-bt", "Balas"); bt.type = "button"; bt.onclick = () => openChat(r.other);
+        it.append(av, m, bt); card.append(it);
+      });
+      box.append(card);
+    } else box.append(el("div", "hm-empty", "Semua pesan sudah kamu balas."));
+    // 3. story baru
+    const seen = seenSet(), vis = new Set(rows.map(r => r.other));
+    const fr = [...storyMap.keys()].filter(u => u !== me && vis.has(u) && activeStories(u).length && activeStories(u).some(x => !seen[x.id]));
+    box.append(hmSec("Story baru", fr.length ? fr.length + " teman" : ""));
+    const st = el("div", "hm-st"), mine = el("div", "hm-s"), my = activeStories(me);
+    mine.append(ringAv(me, my.length ? "" : "none"), el("div", "", "Story saya"));
+    mine.onclick = () => { if (my.length) openStory(me); else openCreator(); };
+    st.append(mine);
+    fr.slice(0, 6).forEach(u => { const d = el("div", "hm-s"); d.append(ringAv(u, ""), el("div", "", dispName(u))); d.onclick = () => openStory(u); st.append(d); });
+    box.append(st);
+    // 4. Mannect
+    const man = el("div", "hm-man");
+    man.append(el("div", "sf", "Tanya Mannect"));
+    man.firstChild.style.cssText = "font-size:17px;margin-bottom:12px";
+    const cr = el("div"); cr.style.cssText = "display:flex;gap:8px;overflow-x:auto";
+    ["Ringkas chat hari ini", "Bantu balas pesan", "Ide obrolan"].forEach(t => { const b = el("button", "hm-chip", t); b.type = "button"; b.onclick = () => { openAi(); setTimeout(() => { input.value = t; autosize(); }, 80); }; cr.append(b); });
+    man.append(cr); box.append(man);
+  }
+  function renderStats(){
+    const box = $("#setStats"); if (!box || !me) return;
+    const vis = chats.filter(c => !(c.gone && c.gone[me])), best = Math.max(0, ...vis.map(c => skCount(skOf(c))));
+    box.textContent = "";
+    [[best, "Runtunan api"], [vis.length, "Teman"], [activeStories(me).length, "Story saya"]].forEach(q => { const d = el("div"); d.append(el("b", "", String(q[0])), el("span", "", q[1])); box.append(d); });
+  }
+  $("#btnSettings").addEventListener("click", renderStats);
+  setInterval(() => {
+    if (!me) return;
+    hdrUpdate(); renderHome();
+    if (lsg("talvo_fire") === "0") return;
+    const hr = +(lsg("talvo_firehr") || 20), key = dayKey();
+    if (new Date().getHours() < hr || lsg("talvo_fire_last") === key) return;
+    const r = skRisk(); if (!r.length) return;
+    lsSet("talvo_fire_last", key);
+    notify("Runtunan api", "Api " + r.map(x => dispName(x.other)).join(", ") + " hampir padam. Chat sebelum 00.00 WIB.");
+  }, 60000);
 
   /* ----- kirim pesan ----- */
   const input = $("#msgInput");
@@ -2269,9 +2182,7 @@ function boot(cfg){
       wrap.append(f);
       if (m.text) wrap.append(el("span", "cap", m.text));
     } else {
-      const sm = stkRe.exec(m.text || "");
-      if (sm){ const a = el("div", "av"); paintAv(a, avOf(m.from), sm[1], 1); wrap.append(a); }
-      else wrap.textContent = m.text;
+      wrap.textContent = m.text;
     }
     return wrap;
   }
@@ -2412,7 +2323,7 @@ function boot(cfg){
   const STORY_MS = 86400000;
   const SBG = ["linear-gradient(135deg,#3b82f6,#8b5cf6)", "linear-gradient(135deg,#ef4444,#f97316)", "linear-gradient(135deg,#10b981,#06b6d4)", "linear-gradient(135deg,#ec4899,#8b5cf6)", "linear-gradient(135deg,#f59e0b,#ef4444)", "linear-gradient(135deg,#0ea5e9,#2563eb)", "linear-gradient(135deg,#111827,#4b5563)", "linear-gradient(135deg,#84cc16,#16a34a)"];
   const storyMap = new Map(), storyUnsubs = new Map(), cleaned = new Set();
-  let storyErr = false, tab = "chats";
+  let storyErr = false, tab = "home";
 
   const seenKey = () => "talvo_seen:" + me;
   function seenSet(){ try { return JSON.parse(lsGet(seenKey()) || "{}") || {}; } catch { return {}; } }
@@ -2464,6 +2375,7 @@ function boot(cfg){
     const friends = [...storyMap.keys()].filter(u => u !== me && vis.has(u) && activeStories(u).length);
     const unseenF = friends.filter(u => activeStories(u).some(x => !seen[x.id]));
     $("#navDot").style.display = unseenF.length ? "block" : "none";
+    if (tab === "home") renderHome();
     if (tab !== "stories") return;
 
     const box = $("#storiesPane"); box.textContent = "";
@@ -2495,19 +2407,21 @@ function boot(cfg){
   }
   setInterval(() => { if (me) renderStories(); }, 60000);
 
-  /* ----- tab bawah dengan bubble ----- */
+  /* ----- dock bawah ----- */
   function setTab(t){
     tab = t;
-    $("#list").classList.toggle("tab-stories", t === "stories");
-    $("#tabChats").classList.toggle("on", t === "chats");
-    $("#tabStories").classList.toggle("on", t === "stories");
-    const pill = $("#navPill"); pill.classList.remove("bub"); void pill.offsetWidth; pill.classList.add("bub");
-    const pane = t === "stories" ? $("#storiesPane") : $("#chatList");
+    const L = $("#list"); L.classList.toggle("tab-home", t === "home"); L.classList.toggle("tab-stories", t === "stories");
+    $("#tabHome").classList.toggle("on", t === "home"); $("#tabChats").classList.toggle("on", t === "chats"); $("#tabStories").classList.toggle("on", t === "stories");
+    const pane = t === "stories" ? $("#storiesPane") : t === "home" ? $("#homePane") : $("#chatList");
     pane.classList.remove("pane-in"); void pane.offsetWidth; pane.classList.add("pane-in");
     if (t === "stories") renderStories();
+    if (t === "home") renderHome();
+    hdrUpdate();
   }
+  $("#tabHome").onclick = () => { if (tab !== "home") setTab("home"); };
   $("#tabChats").onclick = () => { if (tab !== "chats") setTab("chats"); };
   $("#tabStories").onclick = () => { if (tab !== "stories") setTab("stories"); };
+  $("#tabAi").onclick = () => openAi();
 
   /* ----- pembuat story ----- */
   const C = { mode: "text", bg: 0, img: "" };
@@ -2570,7 +2484,6 @@ function boot(cfg){
       data = Object.assign({}, base, { kind: "image", img: C.img, caption: $("#stcCap").value.trim().slice(0, 200) });
     }
     setDoc(doc(collection(db, "stories")), data)
-      .then(() => msDo("story"))
       .catch(e => toast(e.code === "permission-denied" ? "Ditolak server. Perbarui aturan Firestore ke versi terbaru." : "Story gagal dikirim."));
     closeCreator(false); setTab("stories"); toast("Story dibagikan.");
   };
@@ -2736,7 +2649,7 @@ function boot(cfg){
     setDoc(doc(collection(db, "feedback")), {
       uid: u.uid, username: me, category: fbCat, text: text.slice(0, 1000),
       ua: navigator.userAgent.slice(0, 180), app: "talvo-2", createdAt: serverTimestamp()
-    }).then(() => { toast("Terima kasih! Saranmu sudah terkirim."); msDo("fb"); })
+    }).then(() => toast("Terima kasih! Saranmu sudah terkirim."))
       .catch(e => toast(e.code === "permission-denied" ? "Ditolak server. Perbarui aturan Firestore ke versi terbaru." : "Saran gagal terkirim."));
   };
 }
